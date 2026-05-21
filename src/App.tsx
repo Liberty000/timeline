@@ -1,13 +1,13 @@
-import { useState } from 'react'
-import './App.css'
-import cloudflareLogo from './assets/cloudflare.svg'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useState } from "react"
+import "./App.css"
+import cloudflareLogo from "./assets/cloudflare.svg"
+import heroImg from "./assets/hero.png"
+import reactLogo from "./assets/react.svg"
+import viteLogo from "./assets/vite.svg"
 
 function App() {
   const [count, setCount] = useState(0)
-  const [name, setName] = useState('unknown')
+  const [name, setName] = useState("unknown")
 
   return (
     <>
@@ -20,7 +20,7 @@ function App() {
         <div>
           <h1>Get started with Cloudflare</h1>
         </div>
-        <ul style={{ display: 'flex', gap: '1rem', listStyle: 'none', padding: 0 }}>
+        <ul style={{ display: "flex", gap: "1rem", listStyle: "none", padding: 0 }}>
           <li>
             <button className="counter" onClick={() => setCount((count) => count + 1)}>
               Count is {count}
@@ -30,7 +30,7 @@ function App() {
             <button
               className="counter"
               onClick={() =>
-                void fetch('/api/')
+                void fetch("/api/")
                   .then<{ name: string }>((res) => res.json())
                   .then((data) => setName(data.name))
               }
