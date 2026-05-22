@@ -14,15 +14,9 @@
   "upload_source_maps": false,
   "compatibility_date": "2026-05-21",
   "compatibility_flags": ["nodejs_compat"],
-  /**
-   * Smart Placement
-   * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
-   */
   "placement": { "mode": "smart" },
   /**
-   * Bindings
-   * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
-   * databases, object storage, AI inference, real-time communication and more.
+   * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including databases, object storage, AI inference, real-time communication and more.
    * https://developers.cloudflare.com/workers/runtime-apis/bindings/
    */
   /**
@@ -37,4 +31,11 @@
    * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
    */
   // "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "timeline_db",
+      "database_id": "fb3a84ef-7ea4-4e02-8136-511b63c007c7",
+    },
+  ],
 }
