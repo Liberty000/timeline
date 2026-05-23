@@ -3,9 +3,11 @@ import type { TimelineEvent } from "../types"
 import Header from "../components/Header"
 import AddEventForm from "../components/AddEventForm"
 import TimelineList from "../components/TimelineList"
+import { DetailEditModal } from "../components/DetailEditModal"
 
 export const RecordPage: React.FC = () => {
   const [events, setEvents] = React.useState<TimelineEvent[]>([])
+  const [activeModalEvent, setActiveModalEvent] = React.useState<TimelineEvent | null>(null)
   const [isLoading, setIsLoading] = React.useState(true)
   const [errorMsg, setErrorMsg] = React.useState("")
 
@@ -38,7 +40,7 @@ export const RecordPage: React.FC = () => {
   }, [fetchEvents])
 
   // Save new event to Hono backend
-  const handleSaveEvent = async (eventData: { title: string; date: string; tag: string }) => {
+  const handleSaveEvent = async (eventData: { title: string; date: string; notes?: string }) => {
     const res = await fetch("/api/events", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -56,19 +58,91 @@ export const RecordPage: React.FC = () => {
 
   // Delete event from Hono backend
   const handleDeleteEvent = async (id: string) => {
+    console.log("RecordPage: handleDeleteEvent called for id:", id)
+    try {
+      const res = await fetch(`/api/events/${id}`, {
+        method: "DELETE",
+      })
+
+      console.log("RecordPage: DELETE response status:", res.status)
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}))
+        console.error("RecordPage: DELETE failed with error:", errorData)
+        throw new Error("Failed to delete event")
+      }
+
+      setEvents((prev) => prev.filter((event) => event.id !== id))
+      setActiveModalEvent(null)
+      console.log("RecordPage: event deleted and activeModalEvent reset successfully")
+    } catch (e) {
+      console.error("RecordPage: error in handleDeleteEvent:", e)
+      throw e
+    }
+  }
+
+  // Update event on Hono backend
+  const handleUpdateEvent = async (id: string, eventData: { title: string; date: string; notes?: string }) => {
     const res = await fetch(`/api/events/${id}`, {
-      method: "DELETE",
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(eventData),
     })
 
     if (!res.ok) {
-      throw new Error("Failed to delete event")
+      throw new Error("Failed to update event")
     }
 
-    setEvents((prev) => prev.filter((event) => event.id !== id))
+    const updatedEvent = (await res.json()) as TimelineEvent
+    setEvents((prev) => prev.map((event) => (event.id === id ? updatedEvent : event)))
+    setActiveModalEvent(null)
+  }
+
+  // Save new order to Hono backend with optimistic updates and fallback rollback
+  const handleReorderEvents = async (reordered: TimelineEvent[]) => {
+    const originalEvents = [...events]
+    
+    // Update local state with the new order AND update the sort_order of all events to match their new index
+    const updatedWithOrder = reordered.map((event, index) => ({
+      ...event,
+      sort_order: index,
+    }))
+    setEvents(updatedWithOrder)
+
+    // Calculate only the items whose sort_order actually changed
+    const payload = reordered
+      .map((event, index) => {
+        const currentOrder = event.sort_order ?? 0
+        if (currentOrder !== index) {
+          return { id: event.id, sort_order: index }
+        }
+        return null
+      })
+      .filter((item): item is { id: string; sort_order: number } => item !== null)
+
+    // If no items changed, no need to send request
+    if (payload.length === 0) {
+      return
+    }
+
+    try {
+      const res = await fetch("/api/events/reorder", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orders: payload }),
+      })
+
+      if (!res.ok) {
+        throw new Error("Failed to reorder events")
+      }
+    } catch (err) {
+      console.error("Failed to reorder events:", err)
+      setEvents(originalEvents)
+      alert("保存排序失败，已恢复原顺序")
+    }
   }
 
   return (
-    <div className="relative w-full overflow-hidden bg-gradient-to-b from-[#bfeaff] via-[#eff9f5] to-[#fffdf7] md:mx-auto md:max-w-7xl md:overflow-visible md:bg-none md:px-4 md:py-8">
+    <div className="relative w-full overflow-hidden bg-gradient-to-b from-[#bfeaff] via-[#eff9f5] to-[#fffdf7] md:mx-auto md:max-w-7xl md:overflow-visible md:px-4 md:py-8">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[21rem] overflow-hidden md:hidden">
         <div className="absolute -left-10 top-28 h-16 w-36 rounded-full bg-white/70 blur-xl" />
         <div className="absolute left-20 top-16 h-20 w-44 rounded-full bg-white/65 blur-xl" />
@@ -109,10 +183,26 @@ export const RecordPage: React.FC = () => {
               </button>
             </div>
           ) : (
-            <TimelineList events={events} onDelete={handleDeleteEvent} searchQuery="" />
+            <TimelineList
+              events={events}
+              onEdit={(event) => setActiveModalEvent(event)}
+              onReorder={handleReorderEvents}
+              searchQuery=""
+            />
           )}
         </div>
       </div>
+
+      {activeModalEvent && (
+        <DetailEditModal
+          key={activeModalEvent.id}
+          event={activeModalEvent}
+          isOpen={true}
+          onClose={() => setActiveModalEvent(null)}
+          onUpdate={handleUpdateEvent}
+          onDelete={handleDeleteEvent}
+        />
+      )}
     </div>
   )
 }

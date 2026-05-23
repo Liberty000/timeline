@@ -3,7 +3,7 @@ import { TabStatsIcon } from "../components/Icons"
 
 const StatisticsPage: React.FC = () => {
   return (
-    <div className="flex min-h-[calc(100vh-6rem)] flex-1 items-center justify-center bg-gradient-to-b from-sky-100 via-white to-white p-3 md:min-h-[80vh] md:bg-none md:p-6">
+    <div className="flex min-h-[calc(100vh-6rem)] flex-1 items-center justify-center bg-gradient-to-b from-sky-100 via-white to-white p-3 md:min-h-[80vh] md:p-6">
       <div className="flex w-full max-w-md flex-col items-center rounded-2xl border border-slate-100/50 bg-white/80 p-5 text-center shadow-xl shadow-slate-100 backdrop-blur-md md:rounded-3xl md:p-8">
         {/* Animated Icon Circle */}
         <div className="w-20 h-20 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 shadow-inner mb-6 relative overflow-hidden group">
