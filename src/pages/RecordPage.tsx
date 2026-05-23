@@ -6,7 +6,6 @@ import TimelineList from "../components/TimelineList"
 
 export const RecordPage: React.FC = () => {
   const [events, setEvents] = React.useState<TimelineEvent[]>([])
-  const [searchQuery, setSearchQuery] = React.useState("")
   const [isLoading, setIsLoading] = React.useState(true)
   const [errorMsg, setErrorMsg] = React.useState("")
 
@@ -69,18 +68,28 @@ export const RecordPage: React.FC = () => {
   }
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 py-4 md:py-8">
+    <div className="relative w-full overflow-hidden bg-gradient-to-b from-[#bfeaff] via-[#eff9f5] to-[#fffdf7] md:mx-auto md:max-w-7xl md:overflow-visible md:bg-none md:px-4 md:py-8">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[21rem] overflow-hidden md:hidden">
+        <div className="absolute -left-10 top-28 h-16 w-36 rounded-full bg-white/70 blur-xl" />
+        <div className="absolute left-20 top-16 h-20 w-44 rounded-full bg-white/65 blur-xl" />
+        <div className="absolute right-4 top-24 h-24 w-52 rounded-full bg-white/60 blur-xl" />
+        <div className="absolute -right-4 top-0 h-36 w-44 rounded-bl-full bg-[#c9e8c7]/55 blur-sm" />
+        <div className="absolute right-8 top-2 h-24 w-28 rotate-12 rounded-[42%] border border-white/45 bg-[#d6efc9]/45" />
+        <div className="absolute left-5 top-48 h-2 w-2 rotate-45 rounded-full bg-rose-200/80" />
+        <div className="absolute left-40 top-36 h-1.5 w-4 -rotate-12 rounded-full bg-white/90" />
+        <div className="absolute right-32 top-52 h-2 w-3 rotate-12 rounded-full bg-rose-200/80" />
+      </div>
       {/* Responsive Grid Setup */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+      <div className="relative grid grid-cols-1 items-start gap-4 px-3 py-4 md:grid-cols-12 md:gap-8 md:px-0 md:py-0">
         {/* Left Column (Header + Form) */}
-        <div className="grid grid-cols-1 gap-6 md:col-span-5 lg:col-span-4 md:sticky md:top-6">
-          <Header onSearchChange={setSearchQuery} searchQuery={searchQuery} />
+        <div className="grid grid-cols-1 gap-4 md:sticky md:top-6 md:col-span-5 md:gap-6 lg:col-span-4">
+          <Header />
 
           <AddEventForm onSave={handleSaveEvent} />
         </div>
 
         {/* Right Column (List) */}
-        <div className="md:col-span-7 lg:col-span-8 bg-white/40 md:bg-white/70 backdrop-blur-md rounded-[32px] p-5 md:p-8 border border-slate-100/50 shadow-sm md:shadow-lg md:shadow-slate-100/50 min-h-[500px]">
+        <div className="min-h-[320px] rounded-[1.35rem] border border-white/70 bg-white/62 p-3 shadow-[0_10px_28px_rgba(112,144,151,0.12)] backdrop-blur-md md:col-span-7 md:min-h-[500px] md:rounded-[32px] md:border-slate-100/70 md:bg-white/78 md:p-8 md:shadow-lg md:shadow-slate-100/50 lg:col-span-8">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-32 space-y-4">
               <span className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
@@ -100,7 +109,7 @@ export const RecordPage: React.FC = () => {
               </button>
             </div>
           ) : (
-            <TimelineList events={events} onDelete={handleDeleteEvent} searchQuery={searchQuery} />
+            <TimelineList events={events} onDelete={handleDeleteEvent} searchQuery="" />
           )}
         </div>
       </div>

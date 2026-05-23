@@ -1,6 +1,6 @@
 import React from "react"
 import { NavLink } from "react-router"
-import { TabRecordIcon, TabStatsIcon, TabMineIcon } from "./icons"
+import { TabMineIcon, TabRecordIcon, TabStatsIcon } from "./Icons"
 
 export const TabNavigation: React.FC = () => {
   const tabs = [
@@ -24,22 +24,28 @@ export const TabNavigation: React.FC = () => {
   return (
     <>
       {/* Mobile Sticky Bottom Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white/80 backdrop-blur-md border-t border-gray-100 px-6 py-2 pb-5 flex justify-around items-center rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.04)]">
+      <nav className="fixed inset-x-8 bottom-[calc(0.65rem+env(safe-area-inset-bottom))] z-50 flex items-center rounded-[1.35rem] bg-white/94 px-2.5 py-1.5 shadow-[0_8px_24px_rgba(15,23,42,0.13)] backdrop-blur-md md:hidden">
         {tabs.map((tab) => (
           <NavLink
             key={tab.to}
             to={tab.to}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 py-1 px-4 rounded-xl transition-all duration-300 ${
+              `flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-2xl px-1.5 py-0.5 transition-all duration-300 ${
                 isActive ? "scale-105" : "hover:opacity-80"
               }`
             }
           >
             {({ isActive }) => (
               <>
-                <div className="transition-transform duration-300 transform group-hover:scale-110">{tab.icon(isActive)}</div>
+                <div
+                  className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-300 ${
+                    isActive ? "bg-blue-500 text-white shadow-md shadow-blue-200" : "text-gray-400"
+                  }`}
+                >
+                  {tab.icon(isActive)}
+                </div>
                 <span
-                  className={`text-xs font-medium transition-colors duration-300 ${isActive ? "text-blue-600 font-bold" : "text-gray-400"}`}
+                  className={`text-[11px] font-bold leading-tight transition-colors duration-300 ${isActive ? "text-blue-600" : "text-gray-400"}`}
                 >
                   {tab.label}
                 </span>
@@ -73,8 +79,8 @@ export const TabNavigation: React.FC = () => {
                 <>
                   <div className="transition-transform duration-300 transform group-hover:scale-110">{tab.icon(isActive)}</div>
                   <span
-                    className={`text-xs font-semibold transition-colors duration-300 ${
-                      isActive ? "text-blue-600 font-bold" : "text-gray-400 group-hover:text-gray-600"
+                    className={`text-xs font-bold transition-colors duration-300 ${
+                      isActive ? "text-blue-600" : "text-gray-400 group-hover:text-gray-600"
                     }`}
                   >
                     {tab.label}

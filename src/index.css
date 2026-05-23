@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Long+Cang&family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -52,6 +53,25 @@
       transform: translateX(3px);
     }
   }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: "M PLUS Rounded 1c", "YouYuan", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-feature-settings: "palt";
+}
+
+h1,
+h2,
+h3,
+.cute-display {
+  font-family: "Long Cang", "YouYuan", "M PLUS Rounded 1c", "Microsoft YaHei UI", sans-serif;
+  font-weight: 400;
 }
 
 /* Custom scrollbars for a clean premium desktop look */

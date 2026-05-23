@@ -1,7 +1,7 @@
 import React from "react"
 import type { TimelineEvent } from "../types"
+import { LeafIcon } from "./Icons"
 import TimelineItem from "./TimelineItem"
-import { LeafIcon } from "./icons"
 
 interface TimelineListProps {
   events: TimelineEvent[]
@@ -50,11 +50,11 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, onDelete, se
   }, [filteredEvents, sortOrder])
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 md:space-y-4">
       {/* Title & Sorting Bar */}
-      <div className="flex justify-between items-center px-1">
+      <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-1.5 text-slate-800">
-          <span className="font-bold text-base tracking-wide">我的时间线</span>
+          <span className="cute-display text-xl font-bold tracking-normal text-[#2d261f] md:text-base md:text-slate-800">我的时间线</span>
           <LeafIcon size={16} className="text-emerald-500" />
         </div>
 
@@ -103,13 +103,13 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, onDelete, se
 
       {/* Events List */}
       {sortedEvents.length > 0 ? (
-        <div className="space-y-3.5 pb-6">
+        <div className="space-y-2.5 pb-4 md:space-y-3.5 md:pb-6">
           {sortedEvents.map((event) => (
             <TimelineItem key={event.id} event={event} onDelete={onDelete} />
           ))}
         </div>
       ) : (
-        <div className="py-16 text-center bg-white/40 border border-dashed border-slate-100 rounded-3xl p-6 flex flex-col items-center">
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-100 bg-white/50 p-5 py-12 text-center md:rounded-3xl md:p-6 md:py-16">
           <span className="text-3xl mb-3">🍃</span>
           <p className="text-slate-400 text-sm font-semibold mb-1">{searchQuery ? "未找到匹配的时间事件" : "还没有记录的时间事件"}</p>
           <p className="text-slate-300 text-xs">{searchQuery ? "请尝试更改搜索词" : "在上方输入标题并保存以开始记录"}</p>

@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "format": "prettier --write src/**/*.{ts,tsx} worker/**/*.{ts,tsx}",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write src/**/*.{ts,tsx,css} worker/**/*",
     "preview": "vite preview",
     "deploy": "wrangler deploy",
     "typegen": "wrangler types"

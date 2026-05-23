@@ -1,6 +1,6 @@
 import React from "react"
-import { PencilIcon, CalendarIcon, SaveFlowerIcon } from "./icons"
 import { getLocalTodayStr } from "../utils/date"
+import { CalendarIcon, PencilIcon, SaveFlowerIcon } from "./Icons"
 
 interface AddEventFormProps {
   onSave: (eventData: { title: string; date: string; tag: string }) => Promise<void>
@@ -94,44 +94,46 @@ export const AddEventForm: React.FC<AddEventFormProps> = ({ onSave }) => {
   }
 
   return (
-    <div className="bg-white/95 rounded-3xl p-6 shadow-[0_15px_35px_rgba(0,0,0,0.02)] border border-slate-100 relative overflow-hidden">
+    <div className="relative overflow-hidden rounded-[1.35rem] border border-white/85 bg-white/92 p-4 shadow-[0_18px_38px_rgba(111,143,151,0.16)] backdrop-blur-md md:rounded-3xl md:border-slate-100 md:p-6">
+      <div className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-emerald-100/45 blur-2xl" />
+      <div className="pointer-events-none absolute -left-8 bottom-12 h-20 w-20 rounded-full bg-rose-100/35 blur-2xl" />
       {/* Decorative leaf tag */}
-      <div className="flex items-center gap-1.5 mb-4">
-        <h3 className="font-bold text-slate-800 text-base">添加新时间</h3>
-        <span className="text-emerald-500 animate-bounce">🌱</span>
+      <div className="relative mb-4 flex items-center gap-1.5">
+        <h3 className="cute-display text-base font-bold text-[#273849]">添加新时间</h3>
+        <span className="animate-float-slow text-emerald-500">🌱</span>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="relative space-y-3.5 md:space-y-4">
         {/* Title Input */}
-        <div className="relative bg-slate-50/50 rounded-2xl border border-slate-100 px-4 py-3 flex items-center gap-3 focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-100/50 transition-all duration-300">
-          <PencilIcon className="text-slate-400 shrink-0" size={18} />
+        <div className="relative flex items-center gap-2 rounded-xl border border-slate-100/80 bg-[#fbfcfb]/85 px-3 py-3 shadow-inner shadow-slate-100/45 transition-all duration-300 focus-within:border-sky-300 focus-within:ring-2 focus-within:ring-sky-100/60 md:gap-3 md:rounded-2xl md:px-4">
+          <PencilIcon className="shrink-0 text-slate-400" size={18} />
           <input
             type="text"
             value={title}
             onChange={handleTitleChange}
-            placeholder="输入标题 (例如：毕业、旅行、开始工作...)"
-            className="w-full bg-transparent border-none text-slate-700 placeholder-slate-400 text-sm focus:outline-none"
+            placeholder="输入标题"
+            className="w-full min-w-0 border-none bg-transparent text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none"
             required
           />
-          <span className="text-slate-300 text-xs font-semibold shrink-0">{title.length}/20</span>
+          <span className="shrink-0 text-xs font-semibold text-slate-300">{title.length}/20</span>
         </div>
 
         {/* Date Row */}
         <div className="w-full">
-          <div className="relative bg-slate-50/50 rounded-2xl border border-slate-100 px-4 py-3 flex items-center gap-3 focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-100/50 transition-all duration-300">
-            <CalendarIcon className="text-slate-400 shrink-0" size={18} />
+          <div className="relative flex items-center gap-2 rounded-xl border border-slate-100/80 bg-[#fbfcfb]/85 px-3 py-3 shadow-inner shadow-slate-100/45 transition-all duration-300 focus-within:border-sky-300 focus-within:ring-2 focus-within:ring-sky-100/60 md:gap-3 md:rounded-2xl md:px-4">
+            <CalendarIcon className="shrink-0 text-slate-400" size={18} />
             <input
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full bg-transparent border-none text-slate-700 font-semibold text-sm focus:outline-none cursor-pointer"
+              className="w-full cursor-pointer border-none bg-transparent text-sm font-semibold text-[#2f4054] focus:outline-none"
               required
             />
           </div>
         </div>
 
         {/* Tag Selector pills */}
-        <div className="flex flex-wrap gap-2 pt-1 justify-center md:justify-start items-center">
+        <div className="flex flex-wrap items-center justify-start gap-2 pt-1">
           {[
             ...TAG_OPTIONS,
             ...customTags.map((t) => ({
@@ -146,10 +148,10 @@ export const AddEventForm: React.FC<AddEventFormProps> = ({ onSave }) => {
                 key={tag.value}
                 type="button"
                 onClick={() => setSelectedTag(tag.value)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-300 ${
+                className={`rounded-full border px-2.5 py-1.5 text-xs font-semibold transition-all duration-300 md:px-3 ${
                   isSelected
-                    ? `${tag.activeClass} shadow-sm font-bold scale-105`
-                    : "bg-white text-slate-400 border-slate-100 hover:bg-slate-50/50 hover:text-slate-600"
+                    ? `${tag.activeClass} scale-105 font-bold shadow-sm shadow-sky-100/70`
+                    : "border-slate-100 bg-white/80 text-slate-400 hover:bg-slate-50/50 hover:text-slate-600"
                 }`}
               >
                 #{tag.label}
@@ -199,20 +201,20 @@ export const AddEventForm: React.FC<AddEventFormProps> = ({ onSave }) => {
                 setShowCustomInput(true)
                 setCustomTagInput("")
               }}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold border bg-slate-50/50 text-slate-500 border-dashed border-slate-200 hover:bg-slate-100/50 hover:text-slate-700 transition-all duration-300 cursor-pointer"
+              className="rounded-full border border-dashed border-slate-200 bg-slate-50/50 px-2.5 py-1.5 text-xs font-semibold text-slate-500 transition-all duration-300 hover:bg-slate-100/50 hover:text-slate-700 cursor-pointer md:px-3"
             >
               + 自定义
             </button>
           )}
         </div>
 
-        {errorMsg && <p className="text-xs text-rose-500 font-medium text-center md:text-left animate-shake">⚠️ {errorMsg}</p>}
+        {errorMsg && <p className="text-left text-xs font-medium text-rose-500 animate-shake">⚠️ {errorMsg}</p>}
 
         {/* Submit Button */}
         <button
           type="submit"
           disabled={isSaving}
-          className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 text-white font-bold text-sm tracking-widest flex items-center justify-center gap-2 shadow-md shadow-blue-100/50 hover:from-sky-500 hover:to-blue-600 hover:shadow-lg active:scale-[0.98] transition-all duration-300 disabled:opacity-75 disabled:pointer-events-none"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#28bce8] to-[#4b86f5] py-3.5 text-sm font-bold tracking-widest text-white shadow-md shadow-sky-200/60 transition-all duration-300 hover:from-sky-500 hover:to-blue-600 hover:shadow-lg active:scale-[0.98] disabled:pointer-events-none disabled:opacity-75"
         >
           {isSaving ? (
             <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

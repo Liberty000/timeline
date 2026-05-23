@@ -60,11 +60,11 @@ export function calculateDateDifference(
  */
 export function formatChineseDate(dateStr: string): string {
   if (!dateStr) return ""
-  const parts = dateStr.split("-")
-  if (parts.length !== 3) return dateStr
-  const year = parseInt(parts[0], 10)
-  const month = parseInt(parts[1], 10)
-  const day = parseInt(parts[2], 10)
+  const [yearPart, monthPart, dayPart] = dateStr.split("-")
+  if (!yearPart || !monthPart || !dayPart) return dateStr
+  const year = parseInt(yearPart, 10)
+  const month = parseInt(monthPart, 10)
+  const day = parseInt(dayPart, 10)
   return `${year}年${month}月${day}日`
 }
 
