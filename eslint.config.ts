@@ -6,21 +6,35 @@ import globals from "globals"
 import tseslint from "typescript-eslint"
 
 export default defineConfig([
-  globalIgnores(["dist", "node_modules", "worker-configuration.d.ts"]),
+  globalIgnores(["dist", "node_modules", ".wrangler", "worker-configuration.d.ts"]),
   {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      js.configs.recommended,
-      tseslint.configs.recommendedTypeChecked,
-      reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
-    ],
+    extends: [js.configs.recommended, tseslint.configs.recommended],
     languageOptions: {
-      globals: globals.browser,
       parserOptions: {
         projectService: true,
       },
     },
+  },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
+    languageOptions: {
+      globals: globals.browser,
+    },
+  },
+  {
+    files: ["worker/**/*.ts"],
+    languageOptions: {
+      globals: globals.worker,
+    },
+  },
+  {
+    files: ["*.config.ts", "eslint.config.ts"],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+  {
     rules: {
       "@typescript-eslint/no-unused-vars": "warn",
     },

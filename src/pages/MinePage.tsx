@@ -1,30 +1,53 @@
 import React from "react"
-import { TabMineIcon } from "../components/icons"
+import { useAuth } from "../auth/useAuth"
+import { TabMineIcon } from "../components/Icons"
 
 const MinePage: React.FC = () => {
+  const { logout, user } = useAuth()
+  const [errorMsg, setErrorMsg] = React.useState("")
+  const [isLoggingOut, setIsLoggingOut] = React.useState(false)
+
+  const handleLogout = async () => {
+    try {
+      setIsLoggingOut(true)
+      setErrorMsg("")
+      await logout()
+    } catch (error) {
+      console.error("Failed to logout:", error)
+      setErrorMsg("退出登录失败，请稍后重试")
+    } finally {
+      setIsLoggingOut(false)
+    }
+  }
+
   return (
-    <div className="flex-1 flex items-center justify-center p-6 min-h-[80vh]">
-      <div className="w-full max-w-md bg-white/70 backdrop-blur-md rounded-3xl p-8 shadow-xl shadow-amber-50/20 border border-slate-100/50 text-center flex flex-col items-center">
-        {/* Animated Icon Circle */}
-        <div className="w-20 h-20 rounded-full bg-amber-50/50 flex items-center justify-center text-amber-500 shadow-inner mb-6 relative overflow-hidden group">
-          <div className="absolute inset-0 bg-amber-100/30 scale-0 group-hover:scale-100 transition-transform duration-500 rounded-full" />
-          <TabMineIcon size={36} active className="relative z-10 transition-transform duration-500 group-hover:scale-110" />
+    <div className="flex min-h-[calc(100vh-6rem)] flex-1 items-center justify-center bg-gradient-to-b from-sky-100 via-white to-white p-3 md:min-h-[80vh] md:p-6">
+      <div className="flex w-full max-w-md flex-col items-center rounded-2xl border border-slate-100/50 bg-white/80 p-5 text-center shadow-xl shadow-amber-50/20 backdrop-blur-md md:rounded-3xl md:p-8">
+        <div className="relative mb-6 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-amber-50/50 text-amber-500 shadow-inner">
+          {user?.avatar_url ? (
+            <img src={user.avatar_url} alt={user.name ?? user.email} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
+          ) : (
+            <TabMineIcon size={36} active className="relative z-10" />
+          )}
         </div>
 
-        {/* Title & Tag */}
-        <span className="px-3 py-1 bg-amber-50 text-amber-600 rounded-full text-xs font-semibold tracking-wider mb-3">TAB 3 • PROFILE</span>
+        <span className="mb-3 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold tracking-wider text-amber-600">GOOGLE ACCOUNT</span>
 
-        <h2 className="text-2xl font-bold text-slate-800 tracking-tight mb-2">个人中心</h2>
+        <h2 className="mb-2 max-w-full break-words text-2xl font-bold tracking-tight text-slate-800">{user?.name ?? "个人中心"}</h2>
+        <p className="mb-8 max-w-full break-words text-sm leading-relaxed text-slate-400">{user?.email}</p>
 
-        <p className="text-slate-400 text-sm max-w-xs leading-relaxed mb-8">
-          在这里管理您的个人信息、进行云端备份、自定义偏好主题，与您的专属猫咪伙伴互动。
-        </p>
+        <button
+          type="button"
+          onClick={() => {
+            void handleLogout()
+          }}
+          disabled={isLoggingOut}
+          className="flex h-11 w-full items-center justify-center rounded-2xl bg-slate-900 px-4 text-sm font-bold text-white shadow-lg shadow-slate-200 transition-all hover:-translate-y-0.5 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isLoggingOut ? "正在退出..." : "退出登录"}
+        </button>
 
-        {/* Status Indicator */}
-        <div className="w-full py-4 bg-amber-50/30 rounded-2xl border border-amber-100/50 flex items-center justify-center gap-2 text-amber-600/80 font-medium text-sm">
-          <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-          页面设计与功能待完成...
-        </div>
+        {errorMsg && <p className="mt-4 text-sm font-semibold text-rose-500">{errorMsg}</p>}
       </div>
     </div>
   )

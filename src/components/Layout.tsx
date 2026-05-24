@@ -1,23 +1,21 @@
-import React from "react"
+import { Outlet } from "react-router"
 import { TabNavigation } from "./TabNavigation"
 
-interface LayoutProps {
-  children: React.ReactNode
-}
-
-export const Layout: React.FC<LayoutProps> = ({ children }) => {
+export const Layout = () => {
   return (
-    <div className="min-h-screen bg-slate-50/50 flex flex-col md:flex-row text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+    <div className="flex min-h-screen flex-col bg-[#f8fbf7] text-slate-800 antialiased selection:bg-sky-100 selection:text-sky-900">
       {/* Tab Navigation (Responsive Bottom/Sidebar) */}
       <TabNavigation />
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col md:h-screen md:overflow-y-auto pb-24 md:pb-0 relative">
+      <main className="relative flex flex-1 flex-col pb-[calc(6.25rem+env(safe-area-inset-bottom))]">
         {/* Subtle background decorative shapes */}
-        <div className="absolute top-0 right-0 -z-10 w-96 h-96 bg-gradient-to-bl from-sky-100/40 via-sky-50/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 -z-10 w-80 h-80 bg-gradient-to-tr from-pink-100/30 via-purple-50/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="pointer-events-none absolute right-0 top-0 -z-10 hidden h-96 w-96 rounded-full bg-gradient-to-bl from-sky-100/60 via-emerald-50/30 to-transparent blur-3xl md:block" />
+        <div className="pointer-events-none absolute bottom-10 left-10 -z-10 hidden h-80 w-80 rounded-full bg-gradient-to-tr from-rose-100/35 via-amber-50/20 to-transparent blur-3xl md:block" />
 
-        <div className="w-full flex-1 flex flex-col">{children}</div>
+        <div className="flex w-full flex-1 flex-col">
+          <Outlet />
+        </div>
       </main>
     </div>
   )

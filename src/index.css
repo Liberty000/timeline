@@ -54,6 +54,19 @@
   }
 }
 
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+h1,
+h2,
+h3,
+.cute-display {
+  font-weight: bold;
+}
+
 /* Custom scrollbars for a clean premium desktop look */
 ::-webkit-scrollbar {
   width: 6px;

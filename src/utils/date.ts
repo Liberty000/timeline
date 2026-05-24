@@ -60,11 +60,11 @@ export function calculateDateDifference(
  */
 export function formatChineseDate(dateStr: string): string {
   if (!dateStr) return ""
-  const parts = dateStr.split("-")
-  if (parts.length !== 3) return dateStr
-  const year = parseInt(parts[0], 10)
-  const month = parseInt(parts[1], 10)
-  const day = parseInt(parts[2], 10)
+  const [yearPart, monthPart, dayPart] = dateStr.split("-")
+  if (!yearPart || !monthPart || !dayPart) return dateStr
+  const year = parseInt(yearPart, 10)
+  const month = parseInt(monthPart, 10)
+  const day = parseInt(dayPart, 10)
   return `${year}年${month}月${day}日`
 }
 
@@ -79,12 +79,3 @@ export function getLocalTodayStr(): string {
   return `${year}-${month}-${day}`
 }
 
-/**
- * Gets the current time in HH:MM format based on local time
- */
-export function getLocalTimeStr(): string {
-  const now = new Date()
-  const hours = String(now.getHours()).padStart(2, "0")
-  const minutes = String(now.getMinutes()).padStart(2, "0")
-  return `${hours}:${minutes}`
-}
