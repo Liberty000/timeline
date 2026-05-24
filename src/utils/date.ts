@@ -79,4 +79,3 @@ export function getLocalTodayStr(): string {
   return `${year}-${month}-${day}`
 }
 
-

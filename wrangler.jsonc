@@ -6,6 +6,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "assets": {
     "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
   },
   "main": "worker/index.ts",
   "observability": {
@@ -26,6 +27,10 @@
    * https://developers.cloudflare.com/workers/configuration/secrets/
    */
   // "vars": {  "MY_VARIABLE": "production_value" }
+  "vars": {
+    "GOOGLE_CLIENT_ID": "300895610646-h0jkrna2fn0jra14gvhqau9f6636gbgb.apps.googleusercontent.com",
+    "APP_URL": "https://timeline.devport.click",
+  },
   /**
    * Service Bindings (communicate between multiple Workers)
    * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
@@ -36,6 +41,12 @@
       "binding": "DB",
       "database_name": "timeline_db",
       "database_id": "fb3a84ef-7ea4-4e02-8136-511b63c007c7",
+    },
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "AUTH_KV",
+      "id": "3ed840ac9791481c84ed7ee73b2b900c",
     },
   ],
 }

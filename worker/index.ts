@@ -1,10 +1,21 @@
 import { Hono } from "hono"
-import { createEvent, deleteEvent, getEvents, updateEvent, reorderEvents } from "./api/events"
+import { getCurrentUser, handleGoogleCallback, logout, startGoogleAuth, getAuthConfig, handleGSILogin } from "./api/authHandler"
+import { createEvent, deleteEvent, getEvents, reorderEvents, updateEvent } from "./api/eventsHandler"
+import { requireAuth } from "./auth/session"
+import type { AppEnv } from "./auth/types"
 
-const app = new Hono<{ Bindings: Env }>()
+const app = new Hono<AppEnv>()
 
-app.get("/api/events", getEvents)
-app.post("/api/events", createEvent)
+app.get("/api/auth/config", getAuthConfig)
+app.get("/api/auth/google/start", startGoogleAuth)
+app.get("/api/auth/google/callback", handleGoogleCallback)
+app.post("/api/auth/google/gsi", handleGSILogin)
+app.get("/api/auth/me", getCurrentUser)
+app.post("/api/auth/logout", logout)
+
+app.use("/api/events/*", requireAuth)
+app.get("/api/events/list", getEvents)
+app.post("/api/events/add", createEvent)
 app.put("/api/events/reorder", reorderEvents)
 app.put("/api/events/:id", updateEvent)
 app.delete("/api/events/:id", deleteEvent)

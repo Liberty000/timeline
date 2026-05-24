@@ -15,6 +15,7 @@
   "dependencies": {
     "dayjs": "^1.11.20",
     "hono": "^4.12.21",
+    "jose": "^6.2.3",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router": "^7.15.1"

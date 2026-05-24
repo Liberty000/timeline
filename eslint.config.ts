@@ -23,7 +23,13 @@ export default defineConfig([
     },
   },
   {
-    files: ["worker/**/*.ts", "*.config.ts", "eslint.config.ts"],
+    files: ["worker/**/*.ts"],
+    languageOptions: {
+      globals: globals.worker,
+    },
+  },
+  {
+    files: ["*.config.ts", "eslint.config.ts"],
     languageOptions: {
       globals: globals.node,
     },

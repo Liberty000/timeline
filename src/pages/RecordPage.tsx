@@ -1,9 +1,9 @@
 import React from "react"
-import type { TimelineEvent } from "../types"
-import Header from "../components/Header"
 import AddEventForm from "../components/AddEventForm"
-import TimelineList from "../components/TimelineList"
 import { DetailEditModal } from "../components/DetailEditModal"
+import Header from "../components/Header"
+import TimelineList from "../components/TimelineList"
+import type { TimelineEvent } from "../types"
 
 export const RecordPage: React.FC = () => {
   const [events, setEvents] = React.useState<TimelineEvent[]>([])
@@ -18,7 +18,7 @@ export const RecordPage: React.FC = () => {
         setIsLoading(true)
         setErrorMsg("")
       }
-      const res = await fetch("/api/events")
+      const res = await fetch("/api/events/list")
       if (!res.ok) {
         throw new Error("Failed to fetch events")
       }
@@ -41,7 +41,7 @@ export const RecordPage: React.FC = () => {
 
   // Save new event to Hono backend
   const handleSaveEvent = async (eventData: { title: string; date: string; notes?: string }) => {
-    const res = await fetch("/api/events", {
+    const res = await fetch("/api/events/add", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(eventData),

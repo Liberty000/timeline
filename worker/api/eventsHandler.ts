@@ -1,7 +1,9 @@
 import type { Handler } from "hono"
+import type { AppEnv } from "../auth/types"
 
 interface DBEvent {
   id: string
+  user_id: string
   title: string
   date: string
   notes?: string | null
@@ -19,12 +21,15 @@ interface ReorderEventBody {
   orders?: { id: string; sort_order: number }[]
 }
 
-type AppHandler = Handler<{ Bindings: Env }>
+type AppHandler = Handler<AppEnv>
 
 export const getEvents: AppHandler = async (c) => {
   console.log("[Worker API] getEvents: Initiating fetch events request")
   try {
-    const { results } = await c.env.DB.prepare("SELECT * FROM events ORDER BY sort_order ASC, date DESC, created_at DESC").all<DBEvent>()
+    const user = c.get("user")
+    const { results } = await c.env.DB.prepare("SELECT * FROM events WHERE user_id = ? ORDER BY sort_order ASC, date DESC, created_at DESC")
+      .bind(user.id)
+      .all<DBEvent>()
     console.log(`[Worker API] getEvents: Successfully fetched ${results?.length || 0} events`)
     return c.json(results)
   } catch (error) {
@@ -51,14 +56,15 @@ export const createEvent: AppHandler = async (c) => {
     }
 
     const id = crypto.randomUUID()
+    const user = c.get("user")
     const insertNotes = notes ?? null
     console.log(`[Worker API] createEvent: Inserting event to DB, assigned ID: ${id}`)
-    await c.env.DB.prepare("INSERT INTO events (id, title, date, notes) VALUES (?, ?, ?, ?)")
-      .bind(id, title, date, insertNotes)
+    await c.env.DB.prepare("INSERT INTO events (id, user_id, title, date, notes) VALUES (?, ?, ?, ?, ?)")
+      .bind(id, user.id, title, date, insertNotes)
       .run()
 
     console.log(`[Worker API] createEvent: Successfully created event with ID: ${id}`)
-    return c.json({ id, title, date, notes: insertNotes }, 201)
+    return c.json({ id, user_id: user.id, title, date, notes: insertNotes }, 201)
   } catch (error) {
     console.error("[Worker API] createEvent: Failed to create event:", error)
     return c.json({ error: "Failed to create event" }, 500)
@@ -67,9 +73,10 @@ export const createEvent: AppHandler = async (c) => {
 
 export const deleteEvent: AppHandler = async (c) => {
   const id = c.req.param("id")
+  const user = c.get("user")
   console.log(`[Worker API] deleteEvent: Initiating delete request for ID: ${id}`)
   try {
-    const result = await c.env.DB.prepare("DELETE FROM events WHERE id = ?").bind(id).run()
+    const result = await c.env.DB.prepare("DELETE FROM events WHERE id = ? AND user_id = ?").bind(id, user.id).run()
 
     if (result.meta.changes === 0) {
       console.warn(`[Worker API] deleteEvent: Event not found for ID: ${id}`)
@@ -86,6 +93,7 @@ export const deleteEvent: AppHandler = async (c) => {
 
 export const updateEvent: AppHandler = async (c) => {
   const id = c.req.param("id")
+  const user = c.get("user")
   console.log(`[Worker API] updateEvent: Initiating update request for ID: ${id}`)
   try {
     const body = await c.req.json<CreateEventBody>()
@@ -104,8 +112,8 @@ export const updateEvent: AppHandler = async (c) => {
 
     const insertNotes = notes ?? null
     console.log(`[Worker API] updateEvent: Executing database update for ID: ${id}`)
-    const result = await c.env.DB.prepare("UPDATE events SET title = ?, date = ?, notes = ? WHERE id = ?")
-      .bind(title, date, insertNotes, id)
+    const result = await c.env.DB.prepare("UPDATE events SET title = ?, date = ?, notes = ? WHERE id = ? AND user_id = ?")
+      .bind(title, date, insertNotes, id, user.id)
       .run()
 
     if (result.meta.changes === 0) {
@@ -114,7 +122,7 @@ export const updateEvent: AppHandler = async (c) => {
     }
 
     console.log(`[Worker API] updateEvent: Successfully updated event with ID: ${id}`)
-    return c.json({ id, title, date, notes: insertNotes })
+    return c.json({ id, user_id: user.id, title, date, notes: insertNotes })
   } catch (error) {
     console.error(`[Worker API] updateEvent: Failed to update event for ID ${id}:`, error)
     return c.json({ error: "Failed to update event" }, 500)
@@ -124,6 +132,7 @@ export const updateEvent: AppHandler = async (c) => {
 export const reorderEvents: AppHandler = async (c) => {
   console.log("[Worker API] reorderEvents: Initiating reorder events request")
   try {
+    const user = c.get("user")
     const body = await c.req.json<ReorderEventBody>()
     const { orders } = body
 
@@ -134,7 +143,7 @@ export const reorderEvents: AppHandler = async (c) => {
 
     console.log(`[Worker API] reorderEvents: Preparing batch update for ${orders.length} events`)
     const statements = orders.map((order) =>
-      c.env.DB.prepare("UPDATE events SET sort_order = ? WHERE id = ?").bind(order.sort_order, order.id)
+      c.env.DB.prepare("UPDATE events SET sort_order = ? WHERE id = ? AND user_id = ?").bind(order.sort_order, order.id, user.id)
     )
 
     await c.env.DB.batch(statements)
@@ -145,4 +154,3 @@ export const reorderEvents: AppHandler = async (c) => {
     return c.json({ error: "Failed to reorder events" }, 500)
   }
 }
-
