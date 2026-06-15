@@ -63,13 +63,21 @@ pnpm install
 
 ### 2. 数据库初始化 (D1 Local)
 
-为了在本地开发时运行 API，需要使用 Wrangler 将数据库 schema 初始化到本地 D1 模拟器：
+为了在本地开发时运行 API，推荐使用 D1 migrations 初始化或更新本地数据库：
 
 ```bash
-# 执行表结构创建
-pnpm wrangler d1 execute timeline_db --local --file=./database/schema.sql
-
+# 应用尚未执行的本地迁移
+pnpm db:migrate:local
 ```
+
+如果需要重建本地数据库，可以执行本地 reset 脚本：
+
+```bash
+# 仅限本地开发，会删除并重建表
+pnpm db:reset:local
+```
+
+> `database/schema.sql` 仅用于本地重置，禁止使用 `--remote` 执行。
 
 ### 3. 生成环境变量与绑定类型 (Wrangler Types)
 
@@ -100,16 +108,51 @@ pnpm lint
 
 ---
 
-## 🌐 部署至 Cloudflare
+## 🗃️ 数据库迁移
 
-### 1. 线上数据库初始化 (D1 Remote)
-
-在首次部署或数据库结构变更时，需要将 schema 运行至线上 D1 数据库：
+数据库结构变更必须通过 `database/migrations/` 下的迁移脚本提交。迁移文件使用简单数字编号，例如 `0001.sql`、`0002.sql`、`0003.sql`。Wrangler 会按顺序执行，并记录在 D1 的迁移表中。
 
 ```bash
-# 执行线上表结构创建
-pnpm wrangler d1 execute timeline_db --remote --file=./database/schema.sql
+# 手动创建下一个编号的迁移文件，例如：
+# database/migrations/0002.sql
+
+# 本地应用迁移
+pnpm db:migrate:local
+
+# 线上应用迁移
+pnpm db:migrate:remote
 ```
+
+迁移脚本禁止包含 `DROP TABLE`、`TRUNCATE`、`DELETE FROM` 等破坏性 SQL。CI 会执行迁移检查，防止破坏性 SQL 进入 remote migration。
+
+添加数据库字段时，新建下一个编号的迁移文件并写入 `ALTER TABLE`。例如给 `events` 表添加 `location` 字段：
+
+```sql
+ALTER TABLE events ADD COLUMN location TEXT;
+```
+
+如果字段需要默认值，优先使用可兼容旧数据的写法：
+
+```sql
+ALTER TABLE events ADD COLUMN is_pinned INTEGER NOT NULL DEFAULT 0;
+```
+
+迁移执行后，再同步更新后端 SQL、TypeScript 类型和前端表单/展示逻辑。
+
+---
+
+## 🌐 部署至 Cloudflare
+
+### 1. 线上数据库迁移 (D1 Remote)
+
+首次部署或数据库结构变更时，只能通过 D1 migrations 更新线上数据库：
+
+```bash
+# 应用尚未执行的线上迁移
+pnpm db:migrate:remote
+```
+
+禁止对线上数据库执行 `pnpm wrangler d1 execute timeline_db --remote --file=./database/schema.sql`。
 
 ### 2. 构建并发布应用
 

@@ -1,3 +1,6 @@
+-- Local reset only. Do not run this file with `--remote`.
+-- Remote database changes must go through `database/migrations/`.
+
 DROP TABLE IF EXISTS events;
 DROP TABLE IF EXISTS users;
 

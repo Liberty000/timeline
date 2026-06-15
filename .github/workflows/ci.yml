@@ -31,5 +31,8 @@ jobs:
       - name: Run Lint
         run: pnpm lint
 
+      - name: Check D1 migrations
+        run: pnpm lint:migrations
+
       - name: Run Build
         run: pnpm build

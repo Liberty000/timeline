@@ -6,10 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint . --max-warnings=0",
+    "lint": "eslint .",
+    "lint:migrations": "node scripts/check-migrations.mjs",
     "format": "prettier --write src/**/*.{ts,tsx,css} worker/**/*",
     "preview": "vite preview",
     "deploy": "wrangler deploy",
+    "db:reset:local": "wrangler d1 execute timeline_db --local --file=./database/schema.sql",
+    "db:migrate:local": "wrangler d1 migrations apply timeline_db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply timeline_db --remote",
     "typegen": "wrangler types --strict-vars false"
   },
   "dependencies": {

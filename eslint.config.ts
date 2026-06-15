@@ -35,6 +35,15 @@ export default defineConfig([
     },
   },
   {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: globals.node,
+      parserOptions: {
+        projectService: false,
+      },
+    },
+  },
+  {
     rules: {
       "@typescript-eslint/no-unused-vars": "warn",
     },

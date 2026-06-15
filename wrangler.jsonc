@@ -60,6 +60,7 @@
 			"binding": "DB",
 			"database_name": "timeline_db",
 			"database_id": "fb3a84ef-7ea4-4e02-8136-511b63c007c7",
+			"migrations_dir": "database/migrations",
 		},
 	],
 	"kv_namespaces": [
