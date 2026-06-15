@@ -3,50 +3,79 @@
  * https://developers.cloudflare.com/workers/wrangler/configuration/
  */
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "assets": {
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"],
-  },
-  "main": "worker/index.ts",
-  "observability": {
-    "enabled": true,
-  },
-  "upload_source_maps": false,
-  "compatibility_date": "2026-05-21",
-  "compatibility_flags": ["nodejs_compat"],
-  "placement": { "mode": "smart" },
-  /**
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"assets": {
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*"
+		],
+	},
+  "name": "apang-timeline",
+	"main": "worker/index.ts",
+	"observability": {
+		"enabled": true,
+	},
+	"upload_source_maps": false,
+	"compatibility_date": "2026-05-24",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"placement": {
+		"mode": "smart"
+	},
+	/**
    * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including databases, object storage, AI inference, real-time communication and more.
    * https://developers.cloudflare.com/workers/runtime-apis/bindings/
    */
-  /**
+	/**
    * Environment Variables
    * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
    * Note: Use secrets to store sensitive data.
    * https://developers.cloudflare.com/workers/configuration/secrets/
    */
-  // "vars": {  "MY_VARIABLE": "production_value" }
-  "vars": {
-    "GOOGLE_CLIENT_ID": "300895610646-h0jkrna2fn0jra14gvhqau9f6636gbgb.apps.googleusercontent.com",
-    "APP_URL": "https://timeline.devport.click",
+	"vars": {
+		"GOOGLE_CLIENT_ID": "300895610646-h0jkrna2fn0jra14gvhqau9f6636gbgb.apps.googleusercontent.com",
+		"APP_URL": "https://timeline.devport.click",
+	},
+  "env": {
+    "development": {
+      "vars": {
+        "GOOGLE_CLIENT_ID": "300895610646-r2tqukks3p9ou4vebg1megnb7nm0ia4d.apps.googleusercontent.com",
+        "APP_URL": "http://localhost:5173",
+      },
+    },
   },
-  /**
+  "secrets": {
+    "required": [
+        "GOOGLE_CLIENT_SECRET",
+        "SESSION_SECRET"
+    ]
+  },
+	/**
    * Service Bindings (communicate between multiple Workers)
    * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
    */
-  // "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "timeline_db",
-      "database_id": "fb3a84ef-7ea4-4e02-8136-511b63c007c7",
-    },
-  ],
-  "kv_namespaces": [
-    {
-      "binding": "AUTH_KV",
-      "id": "3ed840ac9791481c84ed7ee73b2b900c",
-    },
-  ],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "timeline_db",
+			"database_id": "fb3a84ef-7ea4-4e02-8136-511b63c007c7",
+		},
+	],
+	"kv_namespaces": [
+		{
+			"binding": "AUTH_KV",
+			"id": "3ed840ac9791481c84ed7ee73b2b900c",
+		},
+	],
+  "workers_dev": false,
+  "preview_urls": false,
+	"routes": [
+		{
+			"pattern": "timeline.devport.click",
+			"custom_domain": true,
+			"enabled": true,
+			"previews_enabled": false
+		}
+	],
 }

@@ -10,7 +10,7 @@
     "format": "prettier --write src/**/*.{ts,tsx,css} worker/**/*",
     "preview": "vite preview",
     "deploy": "wrangler deploy",
-    "typegen": "wrangler types"
+    "typegen": "wrangler types --strict-vars false"
   },
   "dependencies": {
     "dayjs": "^1.11.20",

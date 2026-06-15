@@ -3,6 +3,7 @@ import type { Context, Handler } from "hono"
 import { clearSession, createSession, getSessionUser } from "../auth/session"
 import { randomToken, sha256Base64Url } from "../auth/crypto"
 import { getRequiredSecret } from "../auth/env"
+import { ensureMockUser, isLocalDevelopment } from "../auth/mockUser"
 import type { AppEnv, AuthUser } from "../auth/types"
 
 const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -122,6 +123,11 @@ const upsertUser = async (env: Env, claims: GoogleIdTokenClaims): Promise<AuthUs
 }
 
 export const startGoogleAuth: AuthHandler = async (c) => {
+  if (isLocalDevelopment(c.env)) {
+    await ensureMockUser(c.env)
+    return c.redirect(getAppUrl(c.env))
+  }
+
   const state = randomToken()
   const verifier = randomToken(64)
 
@@ -162,6 +168,10 @@ export const handleGoogleCallback: AuthHandler = async (c) => {
 }
 
 export const getCurrentUser: AuthHandler = async (c) => {
+  if (isLocalDevelopment(c.env)) {
+    return c.json({ user: await ensureMockUser(c.env) })
+  }
+
   const user = await getSessionUser(c)
   if (!user) {
     return c.json({ error: "Unauthorized" }, 401)
@@ -171,6 +181,10 @@ export const getCurrentUser: AuthHandler = async (c) => {
 }
 
 export const logout: AuthHandler = async (c) => {
+  if (isLocalDevelopment(c.env)) {
+    return c.json({ success: true })
+  }
+
   await clearSession(c)
   return c.json({ success: true })
 }
