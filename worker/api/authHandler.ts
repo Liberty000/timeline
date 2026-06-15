@@ -3,7 +3,7 @@ import type { Context, Handler } from "hono"
 import { clearSession, createSession, getSessionUser } from "../auth/session"
 import { randomToken, sha256Base64Url } from "../auth/crypto"
 import { getRequiredSecret } from "../auth/env"
-import { ensureMockUser, isLocalDevelopment } from "../auth/mockUser"
+import { ensureMockUser, isLocalDevelopmentRequest } from "../auth/mockUser"
 import type { AppEnv, AuthUser } from "../auth/types"
 
 const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -123,9 +123,9 @@ const upsertUser = async (env: Env, claims: GoogleIdTokenClaims): Promise<AuthUs
 }
 
 export const startGoogleAuth: AuthHandler = async (c) => {
-  if (isLocalDevelopment(c.env)) {
+  if (isLocalDevelopmentRequest(c.req.url)) {
     await ensureMockUser(c.env)
-    return c.redirect(getAppUrl(c.env))
+    return c.redirect(new URL(c.req.url).origin)
   }
 
   const state = randomToken()
@@ -168,7 +168,7 @@ export const handleGoogleCallback: AuthHandler = async (c) => {
 }
 
 export const getCurrentUser: AuthHandler = async (c) => {
-  if (isLocalDevelopment(c.env)) {
+  if (isLocalDevelopmentRequest(c.req.url)) {
     return c.json({ user: await ensureMockUser(c.env) })
   }
 
@@ -181,7 +181,7 @@ export const getCurrentUser: AuthHandler = async (c) => {
 }
 
 export const logout: AuthHandler = async (c) => {
-  if (isLocalDevelopment(c.env)) {
+  if (isLocalDevelopmentRequest(c.req.url)) {
     return c.json({ success: true })
   }
 

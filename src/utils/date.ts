@@ -54,6 +54,23 @@ export function calculateDateDifference(
   return { years, months, days, isFuture }
 }
 
+export function calculateTotalDaysDifference(targetDateStr: string, referenceDateStr?: string): number {
+  const [targetYear, targetMonth, targetDay] = targetDateStr.split("-").map((part) => parseInt(part, 10))
+  const now = new Date()
+  const [referenceYear, referenceMonth, referenceDay] = referenceDateStr
+    ? referenceDateStr.split("-").map((part) => parseInt(part, 10))
+    : [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+
+  if (!targetYear || !targetMonth || !targetDay || !referenceYear || !referenceMonth || !referenceDay) {
+    return 0
+  }
+
+  const targetTime = Date.UTC(targetYear, targetMonth - 1, targetDay)
+  const referenceTime = Date.UTC(referenceYear, referenceMonth - 1, referenceDay)
+
+  return Math.abs(Math.round((referenceTime - targetTime) / (1000 * 60 * 60 * 24)))
+}
+
 /**
  * Formats a date string (YYYY-MM-DD) into a friendly Chinese display format:
  * e.g., "2021年6月15日"
@@ -78,4 +95,3 @@ export function getLocalTodayStr(): string {
   const day = String(now.getDate()).padStart(2, "0")
   return `${year}-${month}-${day}`
 }
-

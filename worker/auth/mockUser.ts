@@ -9,8 +9,8 @@ export const mockUser: AuthUser = {
   name: "Mock User",
 }
 
-export function isLocalDevelopment(env: Env) {
-  return LOCAL_APP_URLS.some((url) => env.APP_URL.startsWith(url))
+export function isLocalDevelopmentRequest(requestUrl: string) {
+  return LOCAL_APP_URLS.some((url) => requestUrl.startsWith(url))
 }
 
 export async function ensureMockUser(env: Env) {

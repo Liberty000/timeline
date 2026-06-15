@@ -2,7 +2,7 @@ import type { Context, MiddlewareHandler } from "hono"
 import { deleteCookie, getCookie, setCookie } from "hono/cookie"
 import { hmacSha256Base64Url, randomToken } from "./crypto"
 import { getRequiredSecret } from "./env"
-import { ensureMockUser, isLocalDevelopment } from "./mockUser"
+import { ensureMockUser, isLocalDevelopmentRequest } from "./mockUser"
 import type { AppEnv, AuthUser } from "./types"
 
 const SESSION_COOKIE = "timeline_session"
@@ -51,7 +51,7 @@ export const clearSession = async (c: Context<AppEnv>) => {
 }
 
 export const getSessionUser = async (c: Context<AppEnv>): Promise<AuthUser | null> => {
-  if (isLocalDevelopment(c.env)) {
+  if (isLocalDevelopmentRequest(c.req.url)) {
     return ensureMockUser(c.env)
   }
 
@@ -87,7 +87,7 @@ export const getSessionUser = async (c: Context<AppEnv>): Promise<AuthUser | nul
 }
 
 export const requireAuth: MiddlewareHandler<AppEnv> = async (c, next) => {
-  if (isLocalDevelopment(c.env)) {
+  if (isLocalDevelopmentRequest(c.req.url)) {
     c.set("user", await ensureMockUser(c.env))
     await next()
     return

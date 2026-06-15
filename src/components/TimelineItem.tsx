@@ -1,6 +1,6 @@
 import React from "react"
 import type { TimelineEvent } from "../types"
-import { calculateDateDifference, formatChineseDate } from "../utils/date"
+import { calculateDateDifference, calculateTotalDaysDifference, formatChineseDate } from "../utils/date"
 import { PencilIcon } from "./Icons"
 
 interface TimelineItemProps {
@@ -12,6 +12,7 @@ interface TimelineItemProps {
 export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragHandle }) => {
   // Calculate elapsed time (or remaining time if in future)
   const { years, months, days, isFuture } = calculateDateDifference(event.date)
+  const totalDays = calculateTotalDaysDifference(event.date)
 
   // Define styling themes based on tag (default fallback for custom tags)
   const theme = {
@@ -76,23 +77,28 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
                   今天
                 </span>
               ) : (
-                <span className="whitespace-nowrap text-base font-black leading-none tracking-tight text-[#1f2c43] md:text-xl">
-                  {/* Highlight numbers in duration */}
-                  {durationParts.map((part, i) => {
-                    const num = part.match(/\d+/)
-                    const unit = part.replace(/\d+/, "")
-                    return num ? (
-                      <React.Fragment key={i}>
-                        <span className="text-xl font-black text-[#13223a] md:text-2xl">{num[0]}</span>
-                        <span className="ml-0.5 mr-0.5 text-[11px] font-bold text-slate-500 md:mr-1.5 md:text-slate-400">{unit}</span>
-                      </React.Fragment>
-                    ) : (
-                      <span key={i} className="text-xs text-slate-500 md:text-sm mr-1">
-                        {part}
-                      </span>
-                    )
-                  })}
-                </span>
+                <>
+                  <span className="inline-flex items-baseline whitespace-nowrap text-base font-black leading-none tracking-tight text-[#1f2c43] md:text-xl">
+                    {durationParts.map((part, i) => {
+                      const num = part.match(/\d+/)
+                      const unit = part.replace(/\d+/, "")
+                      return num ? (
+                        <span key={i} className="inline-flex items-baseline mr-0.5 md:mr-1.5">
+                          <span className="text-xl font-black leading-none text-[#13223a] md:text-2xl">{num[0]}</span>
+                          <span className="ml-0.5 text-[11px] font-bold leading-none text-slate-500 md:text-slate-400">{unit}</span>
+                        </span>
+                      ) : (
+                        <span key={i} className="mr-1 text-xs font-bold leading-none text-slate-500 md:text-sm">
+                          {part}
+                        </span>
+                      )
+                    })}
+                  </span>
+                  <span className="mt-1 inline-flex items-baseline gap-0.5 rounded-full bg-slate-50/80 px-2 py-0.5 text-[10px] font-bold leading-none text-slate-400 ring-1 ring-inset ring-slate-200/50 md:text-xs">
+                    <span className="text-slate-500">{totalDays}</span>
+                    <span>天</span>
+                  </span>
+                </>
               )}
             </div>
 
@@ -112,9 +118,7 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
         {/* Bottom Half: Notes (Spans across the full width) */}
         {event.notes && (
           <div className="z-10 border-t border-slate-100/60 pt-2 mt-0.5 select-text">
-            <p className="text-xs text-slate-500 font-medium leading-relaxed break-words whitespace-pre-wrap">
-              {event.notes}
-            </p>
+            <p className="text-xs text-slate-500 font-medium leading-relaxed break-words whitespace-pre-wrap">{event.notes}</p>
           </div>
         )}
       </div>
