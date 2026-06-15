@@ -4,6 +4,7 @@ import { ClockIcon } from "./Icons"
 
 export function AuthGate({ children }: React.PropsWithChildren): React.ReactNode {
   const { isLoading, login, user, refreshUser } = useAuth()
+  const isUnauthenticated = !isLoading && !user
   const [googleClientId, setGoogleClientId] = React.useState<string | null>(null)
   const [isGsiLoaded, setIsGsiLoaded] = React.useState(false)
   const [isGsiAuthenticating, setIsGsiAuthenticating] = React.useState(false)
@@ -23,18 +24,20 @@ export function AuthGate({ children }: React.PropsWithChildren): React.ReactNode
 
   // Fetch client ID for GSI
   React.useEffect(() => {
-    if (!user) {
-      fetch("/api/auth/config")
-        .then((res) => res.json())
-        .then((data) => {
-          const config = data as { googleClientId?: string }
-          if (config.googleClientId) {
-            setGoogleClientId(config.googleClientId)
-          }
-        })
-        .catch((err) => console.error("Failed to load auth config:", err))
+    if (!isUnauthenticated) {
+      return
     }
-  }, [user])
+
+    fetch("/api/auth/config")
+      .then((res) => res.json())
+      .then((data) => {
+        const config = data as { googleClientId?: string }
+        if (config.googleClientId) {
+          setGoogleClientId(config.googleClientId)
+        }
+      })
+      .catch((err) => console.error("Failed to load auth config:", err))
+  }, [isUnauthenticated])
 
   // Define GSI callback using function syntax to comply with AGENTS.md
   const handleCredentialResponse = React.useCallback(
@@ -65,53 +68,55 @@ export function AuthGate({ children }: React.PropsWithChildren): React.ReactNode
 
   // Initialize Google Identity Services
   React.useEffect(() => {
-    if (!user && googleClientId) {
-      const clientId = googleClientId
-      let intervalId: number
+    if (!isUnauthenticated || !googleClientId) {
+      return
+    }
 
-      function initGsi() {
-        if (window.google?.accounts?.id) {
-          clearInterval(intervalId)
-          setIsGsiLoaded(true)
+    const clientId = googleClientId
+    let intervalId: number
 
-          window.google.accounts.id.initialize({
-            client_id: clientId,
-            callback: handleCredentialResponse,
-            auto_select: false,
-            cancel_on_tap_outside: true,
-          })
-
-          if (gsiButtonRef.current) {
-            window.google.accounts.id.renderButton(gsiButtonRef.current, {
-              type: "standard",
-              theme: "outline",
-              size: "large",
-              text: "signin_with",
-              shape: "rectangular",
-              logo_alignment: "left",
-              width: "320", // comfortable width for GSI button
-            })
-          }
-
-          // Trigger Google One Tap
-          window.google.accounts.id.prompt()
-        }
-      }
-
+    function initGsi() {
       if (window.google?.accounts?.id) {
-        initGsi()
-      } else {
-        intervalId = window.setInterval(initGsi, 100)
-      }
-
-      return () => {
         clearInterval(intervalId)
-        if (window.google?.accounts?.id) {
-          window.google.accounts.id.cancel()
+        setIsGsiLoaded(true)
+
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: handleCredentialResponse,
+          auto_select: false,
+          cancel_on_tap_outside: true,
+        })
+
+        if (gsiButtonRef.current) {
+          window.google.accounts.id.renderButton(gsiButtonRef.current, {
+            type: "standard",
+            theme: "outline",
+            size: "large",
+            text: "signin_with",
+            shape: "rectangular",
+            logo_alignment: "left",
+            width: "320", // comfortable width for GSI button
+          })
         }
+
+        // Trigger Google One Tap only after auth status is confirmed unauthenticated.
+        window.google.accounts.id.prompt()
       }
     }
-  }, [user, googleClientId, handleCredentialResponse])
+
+    if (window.google?.accounts?.id) {
+      initGsi()
+    } else {
+      intervalId = window.setInterval(initGsi, 100)
+    }
+
+    return () => {
+      clearInterval(intervalId)
+      if (window.google?.accounts?.id) {
+        window.google.accounts.id.cancel()
+      }
+    }
+  }, [isUnauthenticated, googleClientId, handleCredentialResponse])
 
   if (isLoading || isGsiAuthenticating) {
     return (
@@ -126,7 +131,7 @@ export function AuthGate({ children }: React.PropsWithChildren): React.ReactNode
     )
   }
 
-  if (!user) {
+  if (isUnauthenticated) {
     return (
       <div className="relative flex min-h-screen overflow-hidden bg-gradient-to-b from-[#bfeaff] via-[#eff9f5] to-[#fffdf7] px-4 py-10 text-slate-800">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[24rem] overflow-hidden">
