@@ -51,7 +51,7 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
 
   return (
     <div
-      className={`group relative flex items-stretch overflow-hidden rounded-[1.2rem] border bg-gradient-to-br ${theme.gradient} ${theme.cardBorder} shadow-[0_8px_20px_rgba(102,128,139,0.10)] transition-all duration-500 select-none hover:shadow-md ${theme.shadow} md:rounded-3xl`}
+      className={`group relative flex items-stretch overflow-hidden rounded-[1.2rem] border bg-linear-to-br ${theme.gradient} ${theme.cardBorder} shadow-[0_8px_20px_rgba(102,128,139,0.10)] transition-all duration-500 select-none hover:shadow-md ${theme.shadow} md:rounded-3xl`}
     >
       {/* Left Vertical Drag Handle Bar */}
       {dragHandle}
@@ -65,7 +65,7 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
         <div className="z-10 flex w-full items-center justify-between gap-3 md:gap-4">
           {/* Left basic info */}
           <div className="min-w-0 flex-1">
-            <h4 className="min-w-0 break-words text-base font-bold leading-snug text-[#203046] md:text-lg">{event.title}</h4>
+            <h4 className="min-w-0 wrap-break-word text-base font-bold leading-snug text-[#203046] md:text-lg">{event.title}</h4>
             <p className="mt-0.5 text-xs font-semibold leading-snug text-slate-500 md:text-sm">{formatChineseDate(event.date)}</p>
           </div>
 
@@ -118,7 +118,7 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
         {/* Bottom Half: Notes (Spans across the full width) */}
         {event.notes && (
           <div className="z-10 border-t border-slate-100/60 pt-2 mt-0.5 select-text">
-            <p className="text-xs text-slate-500 font-medium leading-relaxed break-words whitespace-pre-wrap">{event.notes}</p>
+            <p className="text-xs text-slate-500 font-medium leading-relaxed wrap-break-word whitespace-pre-wrap">{event.notes}</p>
           </div>
         )}
       </div>

@@ -30,7 +30,7 @@ export const Header: React.FC = () => {
         <div className="min-w-0">
           <div className="cute-display mb-2 flex min-w-0 items-center gap-2 text-[1.35rem] text-[#5f5144] md:mb-3 md:text-base md:font-bold md:text-slate-700">
             <ClockIcon size={18} className="shrink-0 text-[#5f5144] md:size-5 md:text-sky-500" />
-            <span className="min-w-0 break-words">{timeStr || "加载中..."}</span>
+            <span className="min-w-0 wrap-break-word">{timeStr || "加载中..."}</span>
           </div>
           <h1 className="cute-display text-[3.1rem] leading-[0.95] tracking-normal text-[#4b3526] drop-shadow-[0_1px_0_rgba(255,255,255,0.75)] md:text-4xl md:text-slate-900">
             时间记录器

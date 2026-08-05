@@ -1,12 +1,4 @@
-export interface TimelineEvent {
-  id: string
-  user_id: string
-  title: string
-  date: string // YYYY-MM-DD
-  notes?: string
-  sort_order?: number
-  created_at?: string
-}
+export type { CreateEventInput, TimelineEvent } from "../contracts/events"
 
 export interface AuthUser {
   id: string

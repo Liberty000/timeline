@@ -1,5 +1,5 @@
 import React from "react"
-import type { TimelineEvent } from "../types"
+import type { CreateEventInput, TimelineEvent } from "../types"
 import { TrashIcon } from "./Icons"
 import { EventForm } from "./EventForm"
 
@@ -7,7 +7,7 @@ interface DetailEditModalProps {
   event: TimelineEvent
   isOpen: boolean
   onClose: () => void
-  onUpdate: (id: string, data: { title: string; date: string; notes?: string }) => Promise<void>
+  onUpdate: (id: string, data: CreateEventInput) => Promise<void>
   onDelete: (id: string) => Promise<void>
 }
 

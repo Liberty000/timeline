@@ -3,7 +3,18 @@ import AddEventForm from "../components/AddEventForm"
 import { DetailEditModal } from "../components/DetailEditModal"
 import Header from "../components/Header"
 import TimelineList from "../components/TimelineList"
-import type { TimelineEvent } from "../types"
+import { ApiErrorSchema, TimelineEventSchema, TimelineEventsSchema } from "../contracts/events"
+import type { CreateEventInput, TimelineEvent } from "../types"
+
+async function readApiError(res: Response, fallbackMessage: string) {
+  const json = await res.json().catch(() => null)
+  const parsed = ApiErrorSchema.safeParse(json)
+  return parsed.success ? parsed.data.error.message : fallbackMessage
+}
+
+async function parseJsonResponse<T>(res: Response, schema: { parse: (data: unknown) => T }) {
+  return schema.parse(await res.json())
+}
 
 export const RecordPage: React.FC = () => {
   const [events, setEvents] = React.useState<TimelineEvent[]>([])
@@ -20,9 +31,9 @@ export const RecordPage: React.FC = () => {
       }
       const res = await fetch("/api/events/list")
       if (!res.ok) {
-        throw new Error("Failed to fetch events")
+        throw new Error(await readApiError(res, "Failed to fetch events"))
       }
-      const data = (await res.json()) as TimelineEvent[]
+      const data = await parseJsonResponse(res, TimelineEventsSchema)
       setEvents(data)
     } catch (err) {
       console.error(err)
@@ -40,7 +51,7 @@ export const RecordPage: React.FC = () => {
   }, [fetchEvents])
 
   // Save new event to Hono backend
-  const handleSaveEvent = async (eventData: { title: string; date: string; notes?: string }) => {
+  const handleSaveEvent = async (eventData: CreateEventInput) => {
     const res = await fetch("/api/events/add", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -48,10 +59,10 @@ export const RecordPage: React.FC = () => {
     })
 
     if (!res.ok) {
-      throw new Error("Failed to create event")
+      throw new Error(await readApiError(res, "Failed to create event"))
     }
 
-    const newEvent = (await res.json()) as TimelineEvent
+    const newEvent = await parseJsonResponse(res, TimelineEventSchema)
     // Prepend the new event
     setEvents((prev) => [newEvent, ...prev])
   }
@@ -66,9 +77,9 @@ export const RecordPage: React.FC = () => {
 
       console.log("RecordPage: DELETE response status:", res.status)
       if (!res.ok) {
-        const errorData = await res.json().catch(() => ({}))
+        const errorData = await readApiError(res, "Failed to delete event")
         console.error("RecordPage: DELETE failed with error:", errorData)
-        throw new Error("Failed to delete event")
+        throw new Error(errorData)
       }
 
       setEvents((prev) => prev.filter((event) => event.id !== id))
@@ -81,7 +92,7 @@ export const RecordPage: React.FC = () => {
   }
 
   // Update event on Hono backend
-  const handleUpdateEvent = async (id: string, eventData: { title: string; date: string; notes?: string }) => {
+  const handleUpdateEvent = async (id: string, eventData: CreateEventInput) => {
     const res = await fetch(`/api/events/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -89,10 +100,10 @@ export const RecordPage: React.FC = () => {
     })
 
     if (!res.ok) {
-      throw new Error("Failed to update event")
+      throw new Error(await readApiError(res, "Failed to update event"))
     }
 
-    const updatedEvent = (await res.json()) as TimelineEvent
+    const updatedEvent = await parseJsonResponse(res, TimelineEventSchema)
     setEvents((prev) => prev.map((event) => (event.id === id ? updatedEvent : event)))
     setActiveModalEvent(null)
   }
@@ -132,7 +143,7 @@ export const RecordPage: React.FC = () => {
       })
 
       if (!res.ok) {
-        throw new Error("Failed to reorder events")
+        throw new Error(await readApiError(res, "Failed to reorder events"))
       }
     } catch (err) {
       console.error("Failed to reorder events:", err)

@@ -1,8 +1,9 @@
 import React from "react"
+import type { CreateEventInput } from "../types"
 import { EventForm } from "./EventForm"
 
 interface AddEventFormProps {
-  onSave: (eventData: { title: string; date: string; notes?: string }) => Promise<void>
+  onSave: (eventData: CreateEventInput) => Promise<void>
 }
 
 export const AddEventForm: React.FC<AddEventFormProps> = ({ onSave }) => {

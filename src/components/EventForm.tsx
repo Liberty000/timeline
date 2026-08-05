@@ -1,10 +1,11 @@
 import React from "react"
+import type { CreateEventInput } from "../types"
 import { getLocalTodayStr } from "../utils/date"
 import { CalendarIcon, PencilIcon, SaveFlowerIcon, AlignLeftIcon } from "./Icons"
 
 export interface EventFormProps {
-  initialData?: { title: string; date: string; notes?: string }
-  onSubmit: (data: { title: string; date: string; notes?: string }) => Promise<void>
+  initialData?: CreateEventInput
+  onSubmit: (data: CreateEventInput) => Promise<void>
   submitButtonText: string
   onCancel?: () => void
   extraButtons?: React.ReactNode
