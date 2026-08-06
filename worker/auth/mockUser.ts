@@ -1,6 +1,6 @@
 import type { AuthUser } from "./types"
 
-const LOCAL_APP_URLS = ["http://localhost:", "http://127.0.0.1:"]
+const LOCAL_APP_URLS = ["http://localhost:", "http://127.0.0.1:", "http://192.168"]
 const MOCK_GOOGLE_SUB = "local-dev-mock-user"
 
 export const mockUser: AuthUser = {

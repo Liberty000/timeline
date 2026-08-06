@@ -99,11 +99,17 @@ pnpm dev
 
 ### 5. 代码质量检查
 
-根据 ESLint、TypeScript 和 Prettier 规则校验代码：
+格式化、ESLint 与 TypeScript 校验分别使用以下命令：
 
 ```bash
+# 按 Prettier 规则格式化代码（会改写文件）
 pnpm format
+
+# 运行 ESLint
 pnpm lint
+
+# 运行 TypeScript 校验并构建项目
+pnpm build
 ```
 
 ---
@@ -125,6 +131,12 @@ pnpm db:migrate:remote
 
 迁移脚本禁止包含 `DROP TABLE`、`TRUNCATE`、`DELETE FROM` 等破坏性 SQL。CI 会执行迁移检查，防止破坏性 SQL 进入 remote migration。
 
+提交前应执行：
+
+```bash
+pnpm lint:migrations
+```
+
 添加数据库字段时，新建下一个编号的迁移文件并写入 `ALTER TABLE`。例如给 `events` 表添加 `location` 字段：
 
 ```sql
@@ -137,7 +149,7 @@ ALTER TABLE events ADD COLUMN location TEXT;
 ALTER TABLE events ADD COLUMN is_pinned INTEGER NOT NULL DEFAULT 0;
 ```
 
-迁移执行后，再同步更新后端 SQL、TypeScript 类型和前端表单/展示逻辑。
+迁移执行后，还需要同步更新 `database/schema.sql`，确保本地 reset 后得到最新结构；然后再更新后端 SQL、TypeScript 类型和前端表单/展示逻辑。
 
 ---
 
