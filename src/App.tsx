@@ -1,5 +1,5 @@
 import { RouterProvider } from "react-router"
-import { AuthProvider } from "./auth/AuthContext"
+import { AuthProvider } from "./auth/AuthProvider"
 import { AuthGate } from "./components/AuthGate"
 import { router } from "./router"
 

@@ -42,5 +42,4 @@ export const ApiErrorSchema = z.object({
 
 export type TimelineEvent = z.infer<typeof TimelineEventSchema>
 export type CreateEventInput = z.infer<typeof CreateEventSchema>
-export type ReorderEventsInput = z.infer<typeof ReorderEventsSchema>
 export type ApiError = z.infer<typeof ApiErrorSchema>

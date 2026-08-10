@@ -68,7 +68,9 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
             <h4 className="min-w-0 wrap-break-word text-base font-bold leading-snug text-[#203046] md:text-lg">{event.title}</h4>
             <p className="mt-0.5 text-xs font-bold leading-snug text-[#456987] md:text-sm">{formatChineseDate(event.date)}</p>
             {event.stop_date && (
-              <p className="mt-0.5 text-xs font-medium leading-snug text-slate-400 md:text-sm">停止于 {formatChineseDate(event.stop_date)}</p>
+              <p className="mt-0.5 text-xs font-medium leading-snug text-slate-400 md:text-sm">
+                停止于 {formatChineseDate(event.stop_date)}
+              </p>
             )}
           </div>
 
@@ -76,8 +78,8 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
           <div className="flex shrink-0 items-center gap-2 select-text md:gap-3.5">
             <div className="flex min-w-0 flex-col items-end">
               {isToday ? (
-                <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-600 ring-1 ring-inset ring-emerald-600/10">
-                  今天
+                <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-500 ring-1 ring-inset ring-emerald-600/10">
+                  当天
                 </span>
               ) : (
                 <>
