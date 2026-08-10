@@ -1,21 +1,16 @@
 import React from "react"
 import type { TimelineEvent } from "../types"
-import { LeafIcon, GripVerticalIcon } from "./Icons"
+import { GripVerticalIcon, LeafIcon } from "./Icons"
 import TimelineItem from "./TimelineItem"
 
 interface TimelineListProps {
   events: TimelineEvent[]
-  onEdit: (event: TimelineEvent) => void
   searchQuery: string
+  onEdit: (event: TimelineEvent) => void
   onReorder: (reorderedEvents: TimelineEvent[]) => Promise<void>
 }
 
-export const TimelineList: React.FC<TimelineListProps> = ({
-  events,
-  onEdit,
-  searchQuery,
-  onReorder,
-}) => {
+export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery, onEdit, onReorder }) => {
   const [localEvents, setLocalEvents] = React.useState<TimelineEvent[]>(events)
   const [prevEvents, setPrevEvents] = React.useState<TimelineEvent[]>(events)
   const [draggedIndex, setDraggedIndex] = React.useState<number | null>(null)
@@ -78,7 +73,7 @@ export const TimelineList: React.FC<TimelineListProps> = ({
     if (!searchQuery.trim()) return localEvents
 
     const query = searchQuery.toLowerCase().trim()
-    return localEvents.filter((event) => event.title.toLowerCase().includes(query))
+    return localEvents.filter((event) => [event.title.toLowerCase(), (event.notes || "").toLowerCase()].some((v) => v.includes(query)))
   }, [localEvents, searchQuery])
 
   // Sort events
@@ -176,7 +171,6 @@ export const TimelineList: React.FC<TimelineListProps> = ({
                 <GripVerticalIcon size={16} />
               </div>
             ) : null
-
             return (
               <div
                 key={event.id}
@@ -184,9 +178,7 @@ export const TimelineList: React.FC<TimelineListProps> = ({
                 onDragStart={(e) => handleDragStart(e, index)}
                 onDragOver={(e) => handleDragOver(e, index)}
                 onDragEnd={handleDragEnd}
-                className={`transition-all duration-300 ${
-                  draggedIndex === index ? "opacity-30 scale-[0.97]" : ""
-                }`}
+                className={`transition-all duration-300 ${draggedIndex === index ? "opacity-30 scale-[0.97]" : ""}`}
               >
                 <TimelineItem event={event} onEdit={onEdit} dragHandle={dragHandle} />
               </div>
