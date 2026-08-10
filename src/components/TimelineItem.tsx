@@ -11,8 +11,8 @@ interface TimelineItemProps {
 
 export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragHandle }) => {
   // Calculate elapsed time (or remaining time if in future)
-  const { years, months, days, isFuture } = calculateDateDifference(event.date)
-  const totalDays = calculateTotalDaysDifference(event.date)
+  const { years, months, days, isFuture } = calculateDateDifference(event.date, event.stop_date)
+  const totalDays = calculateTotalDaysDifference(event.date, event.stop_date)
 
   // Define styling themes based on tag (default fallback for custom tags)
   const theme = {
@@ -66,7 +66,10 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
           {/* Left basic info */}
           <div className="min-w-0 flex-1">
             <h4 className="min-w-0 wrap-break-word text-base font-bold leading-snug text-[#203046] md:text-lg">{event.title}</h4>
-            <p className="mt-0.5 text-xs font-semibold leading-snug text-slate-500 md:text-sm">{formatChineseDate(event.date)}</p>
+            <p className="mt-0.5 text-xs font-bold leading-snug text-[#456987] md:text-sm">{formatChineseDate(event.date)}</p>
+            {event.stop_date && (
+              <p className="mt-0.5 text-xs font-medium leading-snug text-slate-400 md:text-sm">停止于 {formatChineseDate(event.stop_date)}</p>
+            )}
           </div>
 
           {/* Right duration and action */}

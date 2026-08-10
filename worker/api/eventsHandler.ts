@@ -14,6 +14,7 @@ interface DBEvent {
   user_id: string
   title: string
   date: string
+  stop_date?: string | null
   notes?: string | null
   sort_order?: number
   created_at?: string
@@ -35,6 +36,10 @@ function normalizeEvent(event: DBEvent): TimelineEvent {
 
   if (event.notes !== null && event.notes !== undefined) {
     normalized.notes = event.notes
+  }
+
+  if (event.stop_date !== null && event.stop_date !== undefined) {
+    normalized.stop_date = event.stop_date
   }
 
   if (event.sort_order !== undefined) {
@@ -74,19 +79,20 @@ export const createEvent: AppHandler = async (c) => {
       return c.json(apiError("INVALID_EVENT_INPUT", "Invalid event input"), 400)
     }
 
-    const { title, date, notes } = result.data
-    console.log("[Worker API] createEvent: Received body:", { title, date, notesLength: notes?.length || 0 })
+    const { title, date, stop_date, notes } = result.data
+    console.log("[Worker API] createEvent: Received body:", { title, date, stop_date, notesLength: notes?.length || 0 })
 
     const id = crypto.randomUUID()
     const user = c.get("user")
     const insertNotes = notes || null
+    const insertStopDate = stop_date || null
     console.log(`[Worker API] createEvent: Inserting event to DB, assigned ID: ${id}`)
-    await c.env.DB.prepare("INSERT INTO events (id, user_id, title, date, notes) VALUES (?, ?, ?, ?, ?)")
-      .bind(id, user.id, title, date, insertNotes)
+    await c.env.DB.prepare("INSERT INTO events (id, user_id, title, date, stop_date, notes) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(id, user.id, title, date, insertStopDate, insertNotes)
       .run()
 
     console.log(`[Worker API] createEvent: Successfully created event with ID: ${id}`)
-    return c.json(normalizeEvent({ id, user_id: user.id, title, date, notes: insertNotes }), 201)
+    return c.json(normalizeEvent({ id, user_id: user.id, title, date, stop_date: insertStopDate, notes: insertNotes }), 201)
   } catch (error) {
     console.error("[Worker API] createEvent: Failed to create event:", error)
     return c.json(apiError("EVENT_CREATE_FAILED", "Failed to create event"), 500)
@@ -134,13 +140,14 @@ export const updateEvent: AppHandler = async (c) => {
       return c.json(apiError("INVALID_EVENT_INPUT", "Invalid event input"), 400)
     }
 
-    const { title, date, notes } = parseResult.data
-    console.log(`[Worker API] updateEvent: Received update body for ID ${id}:`, { title, date, notesLength: notes?.length || 0 })
+    const { title, date, stop_date, notes } = parseResult.data
+    console.log(`[Worker API] updateEvent: Received update body for ID ${id}:`, { title, date, stop_date, notesLength: notes?.length || 0 })
 
     const insertNotes = notes || null
+    const insertStopDate = stop_date || null
     console.log(`[Worker API] updateEvent: Executing database update for ID: ${id}`)
-    const updateResult = await c.env.DB.prepare("UPDATE events SET title = ?, date = ?, notes = ? WHERE id = ? AND user_id = ?")
-      .bind(title, date, insertNotes, id, user.id)
+    const updateResult = await c.env.DB.prepare("UPDATE events SET title = ?, date = ?, stop_date = ?, notes = ? WHERE id = ? AND user_id = ?")
+      .bind(title, date, insertStopDate, insertNotes, id, user.id)
       .run()
 
     if (updateResult.meta.changes === 0) {
@@ -149,7 +156,7 @@ export const updateEvent: AppHandler = async (c) => {
     }
 
     console.log(`[Worker API] updateEvent: Successfully updated event with ID: ${id}`)
-    return c.json(normalizeEvent({ id, user_id: user.id, title, date, notes: insertNotes }))
+    return c.json(normalizeEvent({ id, user_id: user.id, title, date, stop_date: insertStopDate, notes: insertNotes }))
   } catch (error) {
     console.error(`[Worker API] updateEvent: Failed to update event for ID ${id}:`, error)
     return c.json(apiError("EVENT_UPDATE_FAILED", "Failed to update event"), 500)

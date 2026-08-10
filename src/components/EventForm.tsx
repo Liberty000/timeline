@@ -1,7 +1,8 @@
 import React from "react"
 import type { CreateEventInput } from "../types"
 import { getLocalTodayStr } from "../utils/date"
-import { CalendarIcon, PencilIcon, SaveFlowerIcon, AlignLeftIcon } from "./Icons"
+import { AlignLeftIcon, CalendarIcon, PencilIcon, SaveFlowerIcon } from "./Icons"
+import { Switch } from "./Switch"
 
 export interface EventFormProps {
   initialData?: CreateEventInput
@@ -11,15 +12,11 @@ export interface EventFormProps {
   extraButtons?: React.ReactNode
 }
 
-export const EventForm: React.FC<EventFormProps> = ({
-  initialData,
-  onSubmit,
-  submitButtonText,
-  onCancel,
-  extraButtons,
-}) => {
+export const EventForm: React.FC<EventFormProps> = ({ initialData, onSubmit, submitButtonText, onCancel, extraButtons }) => {
   const [title, setTitle] = React.useState(initialData?.title || "")
   const [date, setDate] = React.useState(initialData?.date || getLocalTodayStr())
+  const [isStopDateEnabled, setIsStopDateEnabled] = React.useState(Boolean(initialData?.stop_date))
+  const [stopDate, setStopDate] = React.useState(initialData?.stop_date || "")
   const [notes, setNotes] = React.useState(initialData?.notes || "")
   const [isSaving, setIsSaving] = React.useState(false)
   const [errorMsg, setErrorMsg] = React.useState("")
@@ -43,6 +40,7 @@ export const EventForm: React.FC<EventFormProps> = ({
       await onSubmit({
         title: title.trim(),
         date,
+        ...(isStopDateEnabled && stopDate ? { stop_date: stopDate } : {}),
         ...(notes.trim() ? { notes: notes.trim() } : {}),
       })
 
@@ -50,6 +48,8 @@ export const EventForm: React.FC<EventFormProps> = ({
       if (!initialData) {
         setTitle("")
         setDate(getLocalTodayStr())
+        setIsStopDateEnabled(false)
+        setStopDate("")
         setNotes("")
       }
     } catch (err) {
@@ -88,6 +88,25 @@ export const EventForm: React.FC<EventFormProps> = ({
             required
           />
         </div>
+      </div>
+
+      {/* Optional Stop Date Input */}
+      <div className="w-full">
+        <div className="flex items-center justify-between px-1">
+          <span className="text-xs font-semibold text-slate-500">计时停止日期</span>
+          <Switch checked={isStopDateEnabled} onCheckedChange={setIsStopDateEnabled} label="启用计时停止日期" />
+        </div>
+        {isStopDateEnabled && (
+          <div className="relative mt-1.5 flex items-center gap-2 rounded-xl border border-slate-100/80 bg-[#fbfcfb]/85 px-3 py-3 shadow-inner shadow-slate-100/45 transition-all duration-300 focus-within:border-sky-300 focus-within:ring-2 focus-within:ring-sky-100/60 md:gap-3 md:rounded-2xl md:px-4">
+            <CalendarIcon className="shrink-0 text-slate-400" size={18} />
+            <input
+              type="date"
+              value={stopDate}
+              onChange={(e) => setStopDate(e.target.value)}
+              className="w-full cursor-pointer border-none bg-transparent text-sm font-semibold text-[#2f4054] focus:outline-none"
+            />
+          </div>
+        )}
       </div>
 
       {/* Notes Textarea */}

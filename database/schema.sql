@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS events (
   user_id TEXT NOT NULL,
   title TEXT NOT NULL,
   date TEXT NOT NULL, -- YYYY-MM-DD
+  stop_date TEXT, -- YYYY-MM-DD; optional date used to stop duration calculations
   notes TEXT,
   sort_order INTEGER DEFAULT 0,
   created_at TEXT DEFAULT CURRENT_TIMESTAMP,
