@@ -48,6 +48,22 @@ export function CalendarIcon({ size = 20, ...props }: IconProps) {
   )
 }
 
+export function ChevronLeftIcon({ size = 20, ...props }: IconProps) {
+  return (
+    <IconFrame size={size} strokeWidth={2.5} {...props}>
+      <path d="m15 18-6-6 6-6" />
+    </IconFrame>
+  )
+}
+
+export function ChevronRightIcon({ size = 20, ...props }: IconProps) {
+  return (
+    <IconFrame size={size} strokeWidth={2.5} {...props}>
+      <path d="m9 18 6-6-6-6" />
+    </IconFrame>
+  )
+}
+
 export function PencilIcon({ size = 18, ...props }: IconProps) {
   return (
     <IconFrame size={size} {...props}>

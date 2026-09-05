@@ -67,6 +67,17 @@ h3,
   font-weight: bold;
 }
 
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
 /* Custom scrollbars for a clean premium desktop look */
 ::-webkit-scrollbar {
   width: 6px;

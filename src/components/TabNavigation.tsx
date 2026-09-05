@@ -1,4 +1,3 @@
-import React from "react"
 import { NavLink } from "react-router"
 import { TabMineIcon, TabRecordIcon, TabStatsIcon } from "./Icons"
 
@@ -6,12 +5,12 @@ export function TabNavigation() {
   const tabs = [
     {
       to: "/",
-      label: "记录",
+      label: "时间记录",
       icon: (active: boolean) => <TabRecordIcon active={active} />,
     },
     {
       to: "/statistics",
-      label: "统计",
+      label: "年假记录",
       icon: (active: boolean) => <TabStatsIcon active={active} />,
     },
     {
@@ -35,14 +34,8 @@ export function TabNavigation() {
         >
           {({ isActive }) => (
             <>
-              <div className="flex h-6 w-6 items-center justify-center transition-colors duration-300">
-                {tab.icon(isActive)}
-              </div>
-              <span
-                className="text-[11px] font-bold leading-tight transition-colors duration-300"
-              >
-                {tab.label}
-              </span>
+              <div className="flex h-6 w-6 items-center justify-center transition-colors duration-300">{tab.icon(isActive)}</div>
+              <span className="text-[11px] font-bold leading-tight transition-colors duration-300">{tab.label}</span>
             </>
           )}
         </NavLink>

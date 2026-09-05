@@ -1,6 +1,7 @@
 -- Local reset only. Do not run this file with `--remote`.
 -- Remote database changes must go through `database/migrations/`.
 
+DROP TABLE IF EXISTS annual_leave_days;
 DROP TABLE IF EXISTS events;
 DROP TABLE IF EXISTS users;
 
@@ -27,3 +28,16 @@ CREATE TABLE IF NOT EXISTS events (
 );
 
 CREATE INDEX IF NOT EXISTS idx_events_user_order ON events (user_id, sort_order, date, created_at);
+
+CREATE TABLE IF NOT EXISTS annual_leave_days (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  leave_date TEXT NOT NULL,
+  day_count REAL NOT NULL CHECK (day_count IN (0.5, 1)),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (user_id, leave_date),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_annual_leave_days_user_date ON annual_leave_days (user_id, leave_date DESC);

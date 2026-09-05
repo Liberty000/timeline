@@ -1,8 +1,8 @@
 import { createHashRouter } from "react-router"
 import Layout from "./components/Layout"
+import AnnualLeavePage from "./pages/AnnualLeavePage"
 import EventPage from "./pages/EventPage"
 import MinePage from "./pages/MinePage"
-import StatisticsPage from "./pages/StatisticsPage"
 
 export const router = createHashRouter([
   {
@@ -15,7 +15,7 @@ export const router = createHashRouter([
       },
       {
         path: "statistics",
-        element: <StatisticsPage />,
+        element: <AnnualLeavePage />,
       },
       {
         path: "mine",
