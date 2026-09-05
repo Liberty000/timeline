@@ -23,15 +23,15 @@
 
 - **核心框架**：React 19 & TypeScript
 - **样式方案**：Tailwind CSS v4 & CSS 自定义变量主题
-- **路由管理**：React Router v7 (Hash Router 适配 SPA 静态托管)
-- **构建工具**：Vite 8 & `@tailwindcss/vite`
+- **路由管理**：React Router (Hash Router 适配 SPA 静态托管)
+- **构建工具**：Vite & `@tailwindcss/vite`
 
 ### 后端 (Backend)
 
 - **运行环境**：Cloudflare Workers (Serverless 边缘运行)
 - **API 框架**：Hono v4 (超轻量高性能边缘 API 框架)
 - **数据库**：Cloudflare D1 (基于 SQLite 的边缘分布式关系型数据库)
-- **开发与部署**：Wrangler CLI v4 & `@cloudflare/vite-plugin`
+- **开发与部署**：Wrangler CLI & `@cloudflare/vite-plugin`
 
 ---
 
@@ -116,7 +116,8 @@ pnpm build
 
 ## 🗃️ 数据库迁移
 
-数据库结构变更必须通过 `database/migrations/` 下的迁移脚本提交。迁移文件使用简单数字编号，例如 `0001.sql`、`0002.sql`、`0003.sql`。Wrangler 会按顺序执行，并记录在 D1 的迁移表中。
+数据库结构变更必须通过 `database/migrations/` 下的迁移脚本提交。迁移文件使用简单数字编号，例如 `0001.sql`、`0002.sql`、`0003.sql`。
+Wrangler 会按顺序执行，并记录在 D1 的迁移表中。
 
 ```bash
 # 手动创建下一个编号的迁移文件，例如：
@@ -141,11 +142,8 @@ pnpm lint:migrations
 
 ```sql
 ALTER TABLE events ADD COLUMN location TEXT;
-```
 
-如果字段需要默认值，优先使用可兼容旧数据的写法：
-
-```sql
+-- 如果字段需要默认值，优先使用可兼容旧数据的写法：
 ALTER TABLE events ADD COLUMN is_pinned INTEGER NOT NULL DEFAULT 0;
 ```
 
@@ -166,7 +164,7 @@ pnpm db:migrate:remote
 
 禁止对线上数据库执行 `pnpm wrangler d1 execute timeline_db --remote --file=./database/schema.sql`。
 
-### 2. 构建并发布应用
+### 2. 构建并发布应用（不要AGENT执行）
 
 ```bash
 # 构建前端及编译后端 Worker
