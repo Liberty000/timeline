@@ -53,9 +53,9 @@ function dayStateClasses(
     return `${isFutureRecord ? "border-dashed border-sky-300" : "border-amber-300"} bg-amber-100 text-amber-900 hover:bg-amber-200`
   }
   if (isToday) {
-    return "border-sky-400 bg-white text-sky-700 ring-2 ring-sky-100 hover:bg-sky-50"
+    return "border-sky-400 bg-sky-50 text-sky-700 ring-2 ring-sky-100 hover:bg-sky-100"
   }
-  return "border-transparent bg-white/70 text-slate-700 hover:border-emerald-200 hover:bg-emerald-50"
+  return "border-[#e2ece7] bg-transparent text-slate-700 hover:border-[#c9e2d6] hover:bg-[#f3faf6]"
 }
 
 export function AnnualLeaveCalendar({
@@ -197,7 +197,7 @@ export function AnnualLeaveCalendar({
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-1.5" aria-label={`${year} 年 ${month + 1} 月月历`}>
+      <div className="grid grid-cols-7 gap-2" aria-label={`${year} 年 ${month + 1} 月 月历`}>
         {WEEKDAY_LABELS.map((weekday, index) => (
           <div
             key={weekday}
@@ -233,11 +233,11 @@ export function AnnualLeaveCalendar({
               aria-label={`${calendarDay.date}，${stateLabel}`}
               aria-pressed={isPending || isPendingDeletion}
               onClick={() => (record ? onToggleDelete(record) : onSelectDate(calendarDay.date))}
-              className={`relative aspect-square min-h-10 rounded-2xl border text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${dayStateClasses(record?.day_count, isPending, isPendingDeletion, isFutureRecord, calendarDay.date === currentDate)}`}
+              className={`relative aspect-5/4 min-h-10 rounded-2xl border text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${dayStateClasses(record?.day_count, isPending, isPendingDeletion, isFutureRecord, calendarDay.date === currentDate)}`}
             >
               {calendarDay.day}
               {isFutureDate && (record || isPending) && (
-                <span className="absolute right-0.5 top-0.5 grid size-3.5 place-items-center rounded-full bg-sky-100 text-[8px] font-bold leading-none text-sky-600 shadow-sm">
+                <span className="absolute right-0 top-0 grid size-5 place-items-center rounded-bl-lg rounded-tr-[15px] border-b border-l border-sky-300/70 bg-sky-200/95 text-[10px] font-extrabold leading-none text-sky-700 shadow-[-1px_1px_4px_rgba(14,165,233,0.14)]">
                   预
                 </span>
               )}
@@ -268,10 +268,6 @@ export function AnnualLeaveCalendar({
         <span className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-rose-200" />
           待删除
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded border border-dashed border-sky-400 bg-sky-50" />
-          未来预定
         </span>
       </div>
     </section>

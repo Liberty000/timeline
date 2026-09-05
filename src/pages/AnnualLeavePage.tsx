@@ -2,8 +2,8 @@ import React from "react"
 import { AnnualLeaveCalendar } from "../components/annualLeave/AnnualLeaveCalendar"
 import { AnnualLeaveEditDialog } from "../components/annualLeave/AnnualLeaveEditDialog"
 import { AnnualLeaveRecordList } from "../components/annualLeave/AnnualLeaveRecordList"
-import { PendingLeavePanel } from "../components/annualLeave/PendingLeavePanel"
 import { todayKey } from "../components/annualLeave/dateUtils"
+import { PendingLeavePanel } from "../components/annualLeave/PendingLeavePanel"
 import { ChevronLeftIcon, ChevronRightIcon } from "../components/Icons"
 import {
   AddAnnualLeaveResponseSchema,
