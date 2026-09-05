@@ -33,7 +33,13 @@ function buildCalendarDays(year: number, month: number): Array<CalendarDay | nul
   return cells
 }
 
-function dayStateClasses(dayCount: AnnualLeaveDayCount | undefined, isPending: boolean, isPendingDeletion: boolean, isToday: boolean) {
+function dayStateClasses(
+  dayCount: AnnualLeaveDayCount | undefined,
+  isPending: boolean,
+  isPendingDeletion: boolean,
+  isFutureRecord: boolean,
+  isToday: boolean
+) {
   if (isPendingDeletion) {
     return "border-rose-200 bg-rose-50 text-rose-500 line-through decoration-2 hover:bg-rose-100"
   }
@@ -41,10 +47,10 @@ function dayStateClasses(dayCount: AnnualLeaveDayCount | undefined, isPending: b
     return "border-sky-400 bg-sky-500 text-white shadow-md shadow-sky-100 hover:bg-sky-600"
   }
   if (dayCount === 1) {
-    return "border-[#c9e9da] bg-[#e7f5ee] text-[#347258] hover:bg-[#dcefe5]"
+    return `${isFutureRecord ? "border-dashed border-sky-300" : "border-[#c9e9da]"} bg-[#e7f5ee] text-[#347258] hover:bg-[#dcefe5]`
   }
   if (dayCount === 0.5) {
-    return "border-amber-300 bg-amber-100 text-amber-900 hover:bg-amber-200"
+    return `${isFutureRecord ? "border-dashed border-sky-300" : "border-amber-300"} bg-amber-100 text-amber-900 hover:bg-amber-200`
   }
   if (isToday) {
     return "border-sky-400 bg-white text-sky-700 ring-2 ring-sky-100 hover:bg-sky-50"
@@ -209,13 +215,15 @@ export function AnnualLeaveCalendar({
           const record = recordsByDate.get(calendarDay.date)
           const isPending = pendingDates.has(calendarDay.date)
           const isPendingDeletion = record ? pendingDeletionIds.has(record.id) : false
+          const isFutureDate = calendarDay.date > currentDate
+          const isFutureRecord = Boolean(record && isFutureDate)
           const pendingRecord = pending.find((item) => item.leave_date === calendarDay.date)
           const stateLabel = isPendingDeletion
-            ? "待删除，再次点击可撤销"
+            ? `${isFutureRecord ? "未来预定，" : ""}待删除，再次点击可撤销`
             : pendingRecord
-              ? `待保存，${pendingRecord.day_count === 1 ? "全天" : "半天"}`
+              ? `${isFutureDate ? "未来预定，" : ""}待保存，${pendingRecord.day_count === 1 ? "全天" : "半天"}`
               : record
-                ? `已记录，${record.day_count === 1 ? "全天" : "半天"}`
+                ? `${isFutureRecord ? "未来预定，" : ""}已记录，${record.day_count === 1 ? "全天" : "半天"}`
                 : "未记录"
 
           return (
@@ -225,9 +233,14 @@ export function AnnualLeaveCalendar({
               aria-label={`${calendarDay.date}，${stateLabel}`}
               aria-pressed={isPending || isPendingDeletion}
               onClick={() => (record ? onToggleDelete(record) : onSelectDate(calendarDay.date))}
-              className={`relative aspect-square min-h-10 rounded-2xl border text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${dayStateClasses(record?.day_count, isPending, isPendingDeletion, calendarDay.date === currentDate)}`}
+              className={`relative aspect-square min-h-10 rounded-2xl border text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${dayStateClasses(record?.day_count, isPending, isPendingDeletion, isFutureRecord, calendarDay.date === currentDate)}`}
             >
               {calendarDay.day}
+              {isFutureDate && (record || isPending) && (
+                <span className="absolute right-0.5 top-0.5 grid size-3.5 place-items-center rounded-full bg-sky-100 text-[8px] font-bold leading-none text-sky-600 shadow-sm">
+                  预
+                </span>
+              )}
               {(record || isPending) && (
                 <span className="absolute bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current opacity-60" />
               )}
@@ -255,6 +268,10 @@ export function AnnualLeaveCalendar({
         <span className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-rose-200" />
           待删除
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="size-2.5 rounded border border-dashed border-sky-400 bg-sky-50" />
+          未来预定
         </span>
       </div>
     </section>

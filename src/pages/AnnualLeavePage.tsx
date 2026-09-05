@@ -3,6 +3,7 @@ import { AnnualLeaveCalendar } from "../components/annualLeave/AnnualLeaveCalend
 import { AnnualLeaveEditDialog } from "../components/annualLeave/AnnualLeaveEditDialog"
 import { AnnualLeaveRecordList } from "../components/annualLeave/AnnualLeaveRecordList"
 import { PendingLeavePanel } from "../components/annualLeave/PendingLeavePanel"
+import { todayKey } from "../components/annualLeave/dateUtils"
 import { ChevronLeftIcon, ChevronRightIcon } from "../components/Icons"
 import {
   AddAnnualLeaveResponseSchema,
@@ -245,6 +246,8 @@ export default function AnnualLeavePage() {
 
   const fullDayCount = records.filter((record) => record.day_count === 1).length
   const halfDayCount = records.filter((record) => record.day_count === 0.5).length
+  const currentDate = todayKey()
+  const futurePlannedDays = records.reduce((total, record) => total + (record.leave_date > currentDate ? record.day_count : 0), 0)
 
   return (
     <div className="relative min-h-[calc(100vh-6rem)] overflow-hidden bg-gradient-to-b from-[#dff5ee] via-[#f7fbf5] to-[#fffaf1] px-3 py-5 sm:px-5 md:py-8">
@@ -310,6 +313,9 @@ export default function AnnualLeavePage() {
                 <p className="mt-1 text-5xl font-bold tracking-tight tabular-nums sm:text-6xl">
                   {totalDays}
                   <span className="ml-2 text-xl font-semibold text-emerald-100">天</span>
+                  <span className="ml-2 inline-block text-sm font-semibold text-emerald-100 sm:text-base">
+                    （预定 {futurePlannedDays} 天）
+                  </span>
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-2 text-center">
@@ -327,12 +333,19 @@ export default function AnnualLeavePage() {
         </header>
 
         {statusMessage && (
-          <p
-            role="status"
-            className="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-sm font-semibold text-emerald-700"
-          >
-            {statusMessage}
-          </p>
+          <div className="mb-4 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-2.5 text-sm font-semibold text-emerald-700">
+            <p role="status" className="min-w-0 flex-1">
+              {statusMessage}
+            </p>
+            <button
+              type="button"
+              onClick={() => setStatusMessage("")}
+              aria-label="关闭状态提示"
+              className="grid size-7 shrink-0 place-items-center rounded-full text-lg leading-none text-emerald-500 transition hover:bg-white/80 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            >
+              ×
+            </button>
+          </div>
         )}
 
         {isLoading ? (
