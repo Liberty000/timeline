@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f5b48" />
+    <title>暂时离线｜时间记录器</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        background: #f8fbf7;
+        color: #263d34;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.92) 0 7%, transparent 24%),
+          radial-gradient(circle at 92% 5%, rgba(139, 201, 173, 0.36) 0 13%, transparent 31%),
+          linear-gradient(180deg, #bfeaff 0%, #eff9f5 52%, #fffaf1 100%);
+      }
+
+      body::before,
+      body::after {
+        position: fixed;
+        z-index: 0;
+        border-radius: 999px;
+        content: "";
+        filter: blur(2px);
+      }
+
+      body::before {
+        right: -9rem;
+        bottom: -8rem;
+        width: 28rem;
+        height: 18rem;
+        background: rgba(112, 169, 142, 0.28);
+        transform: rotate(-10deg);
+      }
+
+      body::after {
+        bottom: -9rem;
+        left: -8rem;
+        width: 30rem;
+        height: 19rem;
+        background: rgba(246, 184, 92, 0.18);
+        transform: rotate(12deg);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        min-height: 100vh;
+        min-height: 100dvh;
+        place-items: center;
+        padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+      }
+
+      .card {
+        width: min(100%, 28rem);
+        padding: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        border-radius: 2rem;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 24px 60px rgba(49, 95, 75, 0.16);
+        text-align: center;
+        backdrop-filter: blur(18px);
+      }
+
+      .clock {
+        display: grid;
+        width: 5.5rem;
+        height: 5.5rem;
+        margin: 0 auto 1.5rem;
+        place-items: center;
+        border-radius: 1.75rem;
+        background: #e3f5ed;
+        box-shadow: inset 0 0 0 1px rgba(74, 129, 104, 0.09);
+      }
+
+      .clock svg {
+        width: 3.25rem;
+        height: 3.25rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.6rem;
+        color: #5f987d;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+      }
+
+      h1 {
+        margin: 0;
+        color: #315f4b;
+        font-size: clamp(2rem, 10vw, 3rem);
+        line-height: 1.1;
+      }
+
+      .message {
+        max-width: 22rem;
+        margin: 1rem auto 0;
+        color: #64748b;
+        font-size: 0.95rem;
+        line-height: 1.8;
+      }
+
+      .retry {
+        display: inline-flex;
+        min-height: 3rem;
+        margin-top: 1.75rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: #1f5b48;
+        box-shadow: 0 10px 24px rgba(31, 91, 72, 0.2);
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 800;
+        padding: 0.8rem 1.5rem;
+        text-decoration: none;
+        transition:
+          transform 160ms ease,
+          background 160ms ease;
+      }
+
+      .retry:hover {
+        background: #174738;
+        transform: translateY(-2px);
+      }
+
+      .retry:focus-visible {
+        outline: 3px solid rgba(14, 165, 233, 0.45);
+        outline-offset: 4px;
+      }
+
+      .hint {
+        margin: 1.1rem 0 0;
+        color: #8ba096;
+        font-size: 0.75rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .retry {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card" aria-labelledby="offline-title">
+        <div class="clock" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="25" fill="#fff" stroke="#315f4b" stroke-width="5" />
+            <path d="M32 17v16l12 7" stroke="#315f4b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="32" cy="33" r="4" fill="#f6b85c" />
+          </svg>
+        </div>
+        <p class="eyebrow">TAKE A BREATH</p>
+        <h1 id="offline-title">暂时离线</h1>
+        <p class="message">时间记录需要连接网络才能安全读取和保存。网络恢复后，再回来继续记录吧。</p>
+        <a class="retry" href="/#/">重新连接</a>
+        <p class="hint">你的在线数据不会被缓存在这台设备中</p>
+      </section>
+    </main>
+  </body>
+</html>
