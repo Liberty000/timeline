@@ -162,13 +162,12 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery,
           {sortedEvents.map((event, index) => {
             const dragHandle = isDragEnabled ? (
               <div
-                onMouseDown={() => setDragEnabledIndex(index)}
-                onMouseLeave={() => setDragEnabledIndex(null)}
-                onMouseUp={() => setDragEnabledIndex(null)}
+                onPointerDown={() => setDragEnabledIndex(index)}
+                onPointerUp={() => setDragEnabledIndex(null)}
                 className="flex items-center justify-center shrink-0 w-8 bg-slate-50/40 hover:bg-slate-100/60 border-r border-slate-100/40 text-slate-350 hover:text-slate-500 cursor-grab active:cursor-grabbing transition-all duration-300 select-none"
                 title="按住拖拽排序"
               >
-                <GripVerticalIcon size={16} />
+                <GripVerticalIcon size={22} />
               </div>
             ) : null
             return (
@@ -178,7 +177,7 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery,
                 onDragStart={(e) => handleDragStart(e, index)}
                 onDragOver={(e) => handleDragOver(e, index)}
                 onDragEnd={handleDragEnd}
-                className={`transition-all duration-300 ${draggedIndex === index ? "opacity-30 scale-[0.97]" : ""}`}
+                className={`transition-all duration-300 ${draggedIndex === index ? "opacity-30 scale-[0.98]" : ""}`}
               >
                 <TimelineItem event={event} onEdit={onEdit} dragHandle={dragHandle} />
               </div>
