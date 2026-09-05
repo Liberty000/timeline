@@ -24,15 +24,6 @@ export function AnnualLeaveEditDialog({ record, onClose, onSave, onDelete }: Ann
   const [isConfirmingDelete, setIsConfirmingDelete] = React.useState(false)
   const [errorMessage, setErrorMessage] = React.useState("")
 
-  React.useEffect(() => {
-    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    return () => previouslyFocused?.focus()
-  }, [])
-
-  React.useEffect(() => {
-    dialogRef.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus()
-  }, [isConfirmingDelete])
-
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape" && !isSubmitting) {
       onClose()
@@ -54,7 +45,7 @@ export function AnnualLeaveEditDialog({ record, onClose, onSave, onDelete }: Ann
     }
   }
 
-  async function handleSubmit(event: React.FormEvent) {
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const parsed = UpdateAnnualLeaveSchema.safeParse({ leave_date: leaveDate, day_count: dayCount })
     if (!parsed.success) {
@@ -116,7 +107,6 @@ export function AnnualLeaveEditDialog({ record, onClose, onSave, onDelete }: Ann
             <div className="mt-6 flex gap-3">
               <button
                 type="button"
-                data-autofocus
                 disabled={isSubmitting}
                 onClick={() => setIsConfirmingDelete(false)}
                 className="flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-60"
@@ -159,7 +149,6 @@ export function AnnualLeaveEditDialog({ record, onClose, onSave, onDelete }: Ann
             <div className="relative mt-2">
               <input
                 id="leave-date"
-                data-autofocus
                 required
                 type="date"
                 value={leaveDate}

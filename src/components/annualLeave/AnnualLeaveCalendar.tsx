@@ -237,7 +237,10 @@ export function AnnualLeaveCalendar({
             >
               {calendarDay.day}
               {isFutureDate && (record || isPending) && (
-                <span className="absolute right-0 top-0 grid size-5 place-items-center rounded-bl-lg rounded-tr-[15px] border-b border-l border-sky-300/70 bg-sky-200/95 text-[10px] font-extrabold leading-none text-sky-700 shadow-[-1px_1px_4px_rgba(14,165,233,0.14)]">
+                <span
+                  className="absolute right-0 top-0 grid w-5 h-3.5 place-items-center rounded-bl-md rounded-tr-[15px] border-b border-l border-sky-300/70 bg-sky-200/95 text-[8px]
+                            leading-none text-sky-600 sm:size-5 sm:rounded-bl-lg sm:text-[10px]"
+                >
                   预
                 </span>
               )}
