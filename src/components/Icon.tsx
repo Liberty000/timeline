@@ -8,9 +8,7 @@ import gripVertical from "../assets/icons/grip-vertical.svg?url&no-inline"
 import leaf from "../assets/icons/leaf.svg?url&no-inline"
 import pencil from "../assets/icons/pencil.svg?url&no-inline"
 import saveFlower from "../assets/icons/save-flower.svg?url&no-inline"
-import tabMine from "../assets/icons/tab-mine.svg?url&no-inline"
-import tabMineActive from "../assets/icons/tab-mine-active.svg?url&no-inline"
-import tabMineAvatar from "../assets/icons/tab-mine-avatar.svg?url&no-inline"
+import settings from "../assets/icons/settings.svg?url&no-inline"
 import tabRecord from "../assets/icons/tab-record.svg?url&no-inline"
 import tabRecordActive from "../assets/icons/tab-record-active.svg?url&no-inline"
 import tabStats from "../assets/icons/tab-stats.svg?url&no-inline"
@@ -27,15 +25,13 @@ const icons = {
   leaf,
   pencil,
   "save-flower": saveFlower,
-  "tab-mine": tabMine,
-  "tab-mine-avatar": tabMineAvatar,
+  settings,
   "tab-record": tabRecord,
   "tab-stats": tabStats,
   trash,
 } as const
 
 const activeIcons: Partial<Record<IconName, string>> = {
-  "tab-mine": tabMineActive,
   "tab-record": tabRecordActive,
   "tab-stats": tabStatsActive,
 } as const

@@ -27,7 +27,7 @@ const MinePage: React.FC = () => {
           {user?.avatar_url ? (
             <img src={user.avatar_url} alt={user.name ?? user.email} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
           ) : (
-            <Icon name="tab-mine-avatar" size={36} className="relative z-10" />
+            <Icon name="settings" size={36} className="relative z-10" />
           )}
         </div>
 

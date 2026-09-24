@@ -6,19 +6,19 @@ export function TabNavigation() {
     {
       to: "/",
       label: "时间记录",
-      icon: (active: boolean) => <Icon name="tab-record" active={active} size={24} />,
+      icon: "tab-record",
     },
     {
       to: "/statistics",
       label: "年假记录",
-      icon: (active: boolean) => <Icon name="tab-stats" active={active} size={24} />,
+      icon: "tab-stats",
     },
     {
       to: "/mine",
       label: "我的",
-      icon: (active: boolean) => <Icon name="tab-mine" active={active} size={24} />,
+      icon: "settings",
     },
-  ]
+  ] as const
 
   return (
     <nav
@@ -43,7 +43,9 @@ export function TabNavigation() {
         >
           {({ isActive }) => (
             <>
-              <div className="flex h-6 w-6 shrink-0 items-center justify-center">{tab.icon(isActive)}</div>
+              <div className="flex h-6 w-6 shrink-0 items-center justify-center">
+                <Icon name={tab.icon} active={isActive} size={24} />
+              </div>
               <span className="text-[11px] font-bold leading-tight md:text-[10px] xl:text-sm">{tab.label}</span>
             </>
           )}
