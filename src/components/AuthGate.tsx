@@ -1,6 +1,6 @@
 import React from "react"
 import { useAuth } from "../auth/useAuth"
-import { ClockIcon } from "./Icons"
+import { Icon } from "./Icon"
 
 export function AuthGate({ children }: React.PropsWithChildren): React.ReactNode {
   const { isLoading, login, user, refreshUser } = useAuth()
@@ -120,9 +120,9 @@ export function AuthGate({ children }: React.PropsWithChildren): React.ReactNode
 
   if (isLoading || isGsiAuthenticating) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f8fbf7] px-6 text-slate-500">
-        <div className="flex items-center gap-3 rounded-2xl border border-sky-100 bg-white/85 px-5 py-4 shadow-sm shadow-slate-200/60">
-          <span className="h-5 w-5 rounded-full border-2 border-sky-500 border-t-transparent animate-spin" />
+      <div className="app-shell flex items-center justify-center px-6 text-muted-ink">
+        <div className="flex items-center gap-3 rounded-2xl border border-line bg-paper px-5 py-4 shadow-sm">
+          <span className="h-5 w-5 animate-spin rounded-full border-2 border-pine border-t-transparent" />
           <span className="text-sm font-semibold">
             {isGsiAuthenticating ? "正在进行 Google 登录验证..." : "正在确认登录状态..."}
           </span>
@@ -133,20 +133,14 @@ export function AuthGate({ children }: React.PropsWithChildren): React.ReactNode
 
   if (isUnauthenticated) {
     return (
-      <div className="relative flex min-h-screen overflow-hidden bg-gradient-to-b from-[#bfeaff] via-[#eff9f5] to-[#fffdf7] px-4 py-10 text-slate-800">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[24rem] overflow-hidden">
-          <div className="absolute -left-10 top-28 h-20 w-44 rounded-full bg-white/70 blur-xl" />
-          <div className="absolute left-24 top-16 h-24 w-56 rounded-full bg-white/60 blur-xl" />
-          <div className="absolute -right-8 top-0 h-40 w-52 rounded-bl-full bg-[#c9e8c7]/55 blur-sm" />
-        </div>
-
+      <div className="app-shell relative flex px-4 py-10 text-ink">
         <main className="relative mx-auto flex w-full max-w-md flex-col justify-center">
-          <div className="rounded-[1.35rem] border border-white/70 bg-white/72 p-6 shadow-[0_10px_28px_rgba(112,144,151,0.12)] backdrop-blur-md md:rounded-[32px] md:p-8">
-            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-100 text-sky-600 shadow-inner">
-              <ClockIcon size={26} />
+          <div className="rounded-[1.35rem] border border-line bg-paper/95 p-6 shadow-[0_18px_46px_rgba(38,65,51,0.08)] md:rounded-[32px] md:p-8">
+            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-sage text-pine shadow-inner">
+              <Icon name="clock" size={26} />
             </div>
-            <h1 className="cute-display text-[3rem] leading-none tracking-normal text-[#4b3526]">时间记录器</h1>
-            <p className="mt-4 text-sm leading-6 text-slate-500">
+            <h1 className="cute-display text-[3rem] leading-none tracking-normal text-ink">时间记录器</h1>
+            <p className="mt-4 text-sm leading-6 text-muted-ink">
               使用 Google 账号登录后，时间线会按账号独立保存，只能查看和管理自己的记录。
             </p>
 
@@ -161,7 +155,7 @@ export function AuthGate({ children }: React.PropsWithChildren): React.ReactNode
                     setLoginError(null)
                     login()
                   }}
-                  className="flex h-12 w-full items-center justify-center gap-3 rounded-2xl bg-slate-900 px-4 text-sm font-bold text-white shadow-lg shadow-slate-200 transition-all hover:-translate-y-0.5 hover:bg-slate-800 active:translate-y-0"
+                  className="flex h-12 w-full items-center justify-center gap-3 rounded-2xl bg-pine px-4 text-sm font-bold text-white shadow-lg shadow-pine/15 transition-all hover:-translate-y-0.5 hover:bg-pine-deep active:translate-y-0"
                 >
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-sm font-black text-slate-900">G</span>
                   使用 Google 登录 (重定向)

@@ -153,32 +153,22 @@ export const RecordPage: React.FC = () => {
   }
 
   return (
-    <div className="relative w-full overflow-hidden bg-gradient-to-b from-[#bfeaff] via-[#eff9f5] to-[#fffdf7] md:mx-auto md:max-w-7xl md:overflow-visible md:px-4 md:py-8">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[21rem] overflow-hidden md:hidden">
-        <div className="absolute -left-10 top-28 h-16 w-36 rounded-full bg-white/70 blur-xl" />
-        <div className="absolute left-20 top-16 h-20 w-44 rounded-full bg-white/65 blur-xl" />
-        <div className="absolute right-4 top-24 h-24 w-52 rounded-full bg-white/60 blur-xl" />
-        <div className="absolute -right-4 top-0 h-36 w-44 rounded-bl-full bg-[#c9e8c7]/55 blur-sm" />
-        <div className="absolute right-8 top-2 h-24 w-28 rotate-12 rounded-[42%] border border-white/45 bg-[#d6efc9]/45" />
-        <div className="absolute left-5 top-48 h-2 w-2 rotate-45 rounded-full bg-rose-200/80" />
-        <div className="absolute left-40 top-36 h-1.5 w-4 -rotate-12 rounded-full bg-white/90" />
-        <div className="absolute right-32 top-52 h-2 w-3 rotate-12 rounded-full bg-rose-200/80" />
-      </div>
+    <div className="relative mx-auto w-full max-w-7xl px-3 py-4 sm:px-5 md:px-4 md:py-8">
       {/* Responsive Grid Setup */}
-      <div className="relative grid grid-cols-1 items-start gap-4 px-3 py-4 md:grid-cols-12 md:gap-8 md:px-0 md:py-0">
+      <div className="relative grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:gap-8">
         {/* Left Column (Header + Form) */}
-        <div className="grid grid-cols-1 gap-4 md:sticky md:top-6 md:col-span-5 md:gap-6 lg:col-span-4">
+        <div className="grid grid-cols-1 gap-4 md:gap-6 lg:sticky lg:top-6 lg:col-span-4">
           <Header />
 
           <AddEventForm onSave={handleSaveEvent} />
         </div>
 
         {/* Right Column (List) */}
-        <div className="min-h-[320px] rounded-[1.35rem] border border-white/70 bg-white/62 p-3 shadow-[0_10px_28px_rgba(112,144,151,0.12)] backdrop-blur-md md:col-span-7 md:min-h-[500px] md:rounded-[32px] md:border-slate-100/70 md:bg-white/78 md:p-8 md:shadow-lg md:shadow-slate-100/50 lg:col-span-8">
+        <div className="min-h-[320px] rounded-[1.35rem] border border-line/80 bg-paper/90 p-3 shadow-[0_18px_46px_rgba(38,65,51,0.07)] md:min-h-[500px] md:rounded-[32px] md:p-8 lg:col-span-8">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-32 space-y-4">
-              <span className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-              <p className="text-slate-400 text-sm font-semibold">正在努力加载您的时间线...</p>
+              <span className="w-8 h-8 border-4 border-pine border-t-transparent rounded-full animate-spin" />
+              <p className="text-muted-ink text-sm font-semibold">正在努力加载您的时间线...</p>
             </div>
           ) : errorMsg ? (
             <div className="flex flex-col items-center justify-center py-32 text-center">
@@ -188,7 +178,7 @@ export const RecordPage: React.FC = () => {
                 onClick={() => {
                   void fetchEvents(true)
                 }}
-                className="px-4 py-2 bg-blue-500 text-white rounded-full text-xs font-semibold hover:bg-blue-600 active:scale-95 transition-all shadow-md shadow-blue-100"
+                className="rounded-full bg-pine px-4 py-2 text-xs font-semibold text-white shadow-md shadow-pine/15 transition-all hover:bg-pine-deep active:scale-95"
               >
                 重试加载
               </button>

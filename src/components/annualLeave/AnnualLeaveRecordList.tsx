@@ -1,5 +1,5 @@
 import type { AnnualLeaveRecord } from "../../contracts/annualLeave"
-import { ChevronRightIcon } from "../Icons"
+import { Icon } from "../Icon"
 import { formatLeaveDate, monthFromDate, todayKey } from "./dateUtils"
 
 interface AnnualLeaveRecordListProps {
@@ -35,11 +35,11 @@ export function AnnualLeaveRecordList({ records, onEdit }: AnnualLeaveRecordList
   return (
     <section
       aria-labelledby="records-heading"
-      className="rounded-[1.75rem] border border-white/80 bg-white/76 p-4 shadow-[0_20px_55px_rgba(79,111,95,0.1)] backdrop-blur-xl sm:p-6"
+      className="rounded-[1.75rem] border border-line/80 bg-paper/90 p-4 shadow-[0_20px_55px_rgba(38,65,51,0.08)] sm:p-6"
     >
       <div className="mb-5 flex items-end justify-between">
         <div>
-          <p className="text-xs font-bold tracking-[0.2em] text-emerald-600">ANNUAL LOG</p>
+          <p className="text-xs font-bold tracking-[0.2em] text-bluebird">ANNUAL LOG</p>
           <h2 id="records-heading" className="mt-1 text-xl font-bold text-slate-800">
             休息记录
           </h2>
@@ -58,14 +58,14 @@ export function AnnualLeaveRecordList({ records, onEdit }: AnnualLeaveRecordList
 
           return (
             <details key={month} className="group rounded-2xl border border-slate-100 bg-white/55 open:bg-white/80">
-              <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3.5 text-sm transition hover:bg-[#f0f9f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3.5 text-sm transition hover:bg-sage/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine [&::-webkit-details-marker]:hidden">
                 <h3 className="font-bold text-slate-700">{month} 月</h3>
                 <span className="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent" aria-hidden="true" />
                 <span className="flex shrink-0 items-baseline gap-1 whitespace-nowrap font-bold tabular-nums">
-                  {monthFuturePlannedDays > 0 && <span className="text-xs text-sky-600">（预定 {monthFuturePlannedDays} 天）</span>}
-                  <span className="text-[#4a8168]">共 {monthTotalDays} 天</span>
+                  {monthFuturePlannedDays > 0 && <span className="text-xs text-pine">（预定 {monthFuturePlannedDays} 天）</span>}
+                  <span className="text-bluebird">共 {monthTotalDays} 天</span>
                 </span>
-                <ChevronRightIcon size={18} className="shrink-0 text-[#70a98e] transition-transform duration-200 group-open:rotate-90" />
+                <Icon name="chevron-right" size={18} className="shrink-0 text-pine-muted transition-transform duration-200 group-open:rotate-90" />
               </summary>
               <ul className="space-y-2 px-2 pb-2">
                 {monthRecords.map((record) => {
@@ -77,10 +77,10 @@ export function AnnualLeaveRecordList({ records, onEdit }: AnnualLeaveRecordList
                         type="button"
                         onClick={() => onEdit(record)}
                         aria-label={`编辑 ${record.leave_date} 的${isFutureRecord ? "未来预定，" : ""}${record.day_count === 1 ? "全天" : "半天"}记录`}
-                        className="group flex w-full items-center gap-3 rounded-2xl border border-transparent bg-white px-3 py-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-100 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="group flex w-full items-center gap-3 rounded-2xl border border-transparent bg-white px-3 py-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-pine-line hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine"
                       >
                         <span
-                          className={`grid size-11 shrink-0 place-items-center rounded-2xl text-lg font-bold ${record.day_count === 1 ? "bg-[#e7f5ee] text-[#3f7d62]" : "bg-amber-100 text-amber-700"}`}
+                          className={`grid size-11 shrink-0 place-items-center rounded-2xl text-lg font-bold ${record.day_count === 1 ? "bg-sage text-pine" : "bg-lilac-soft text-lilac"}`}
                         >
                           {Number(record.leave_date.slice(8, 10))}
                         </span>
@@ -88,12 +88,12 @@ export function AnnualLeaveRecordList({ records, onEdit }: AnnualLeaveRecordList
                           <span className="block text-sm font-bold text-slate-700">{formatLeaveDate(record.leave_date)}</span>
                         </span>
                         {isFutureRecord && (
-                          <span className="rounded-full border border-sky-100 bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-600">
+                          <span className="rounded-full border border-line bg-sage px-2.5 py-1 text-xs font-bold text-pine">
                             预定
                           </span>
                         )}
                         <span
-                          className={`rounded-full border px-2.5 py-1 text-xs font-bold ${record.day_count === 1 ? "border-[#d4ecdf] bg-[#f0f9f5] text-[#4a8168]" : "border-amber-100 bg-amber-50 text-amber-700"}`}
+                          className={`rounded-full border px-2.5 py-1 text-xs font-bold ${record.day_count === 1 ? "border-pine-line bg-sage/70 text-pine" : "border-lilac-line bg-lilac-soft text-lilac"}`}
                         >
                           {record.day_count === 1 ? "全天" : "半天"}
                         </span>

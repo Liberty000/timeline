@@ -1,6 +1,24 @@
 @import "tailwindcss";
 
 @theme {
+  --color-ink: #253c35;
+  --color-muted-ink: #5d7067;
+  --color-pine: #2f725b;
+  --color-pine-deep: #255d4a;
+  --color-pine-muted: #5e977c;
+  --color-pine-line: #c6e4d2;
+  --color-pine-tint: #d8efe2;
+  --color-sage: #eaf5ef;
+  --color-line: #dce7e1;
+  --color-paper: #fffefd;
+  --color-canvas: #f5f9f7;
+  --color-bluebird: #2f789b;
+  --color-bluebird-soft: #e7f4fa;
+  --color-bluebird-line: #c7e4ef;
+  --color-lilac: #73669f;
+  --color-lilac-soft: #f1eef9;
+  --color-lilac-line: #dcd5ec;
+
   --animate-fadeIn: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-wiggle: wiggle 2s ease-in-out infinite;
   --animate-float-slow: float-slow 4s ease-in-out infinite;
@@ -58,6 +76,19 @@ html,
 body,
 #root {
   min-height: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 46rem 32rem at 8% 0%, color-mix(in srgb, var(--color-pine-tint) 58%, transparent), transparent 72%),
+    radial-gradient(ellipse 52rem 36rem at 92% 14%, color-mix(in srgb, var(--color-bluebird-soft) 68%, transparent), transparent 74%),
+    linear-gradient(155deg, var(--color-canvas) 0%, var(--color-paper) 52%, var(--color-bluebird-soft) 100%);
 }
 
 h1,

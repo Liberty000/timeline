@@ -1,6 +1,6 @@
 import React from "react"
 import type { CreateEventInput, TimelineEvent } from "../types"
-import { TrashIcon } from "./Icons"
+import { Icon } from "./Icon"
 import { EventForm } from "./EventForm"
 
 interface DetailEditModalProps {
@@ -65,7 +65,7 @@ export const DetailEditModal: React.FC<DetailEditModalProps> = ({
       ) : (
         <>
           删除记录
-          <TrashIcon size={16} />
+          <Icon name="trash" size={16} />
         </>
       )}
     </button>
@@ -77,10 +77,9 @@ export const DetailEditModal: React.FC<DetailEditModalProps> = ({
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Modal Box */}
-      <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-white/60 bg-white/94 p-6 shadow-2xl backdrop-blur-md md:p-8 animate-scaleUp">
+      <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-line bg-paper p-6 shadow-2xl md:p-8 animate-scaleUp">
         {/* Decorative elements */}
-        <div className="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-sky-100/40 blur-xl" />
-        <div className="pointer-events-none absolute -left-8 bottom-4 h-24 w-24 rounded-full bg-emerald-50/50 blur-xl" />
+        <div className="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-sage/50 blur-xl" />
 
         {/* Top-Right Action Buttons */}
         <div className="absolute right-4 top-4">
@@ -96,7 +95,7 @@ export const DetailEditModal: React.FC<DetailEditModalProps> = ({
 
         {/* Reusable Form */}
         <div className="space-y-4">
-          <h3 className="cute-display text-base font-bold text-[#273849]">编辑时间记录</h3>
+          <h3 className="cute-display text-base font-bold text-ink">编辑时间记录</h3>
           <EventForm
             initialData={event}
             onSubmit={(data) => onUpdate(event.id, data)}

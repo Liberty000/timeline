@@ -14,7 +14,7 @@ export default defineConfig({
       strategies: "generateSW",
       injectRegister: "script-defer",
       registerType: "prompt",
-      includeAssets: ["favicon.svg", "apple-touch-icon.png", "offline.html"],
+      includeAssets: ["favicon.svg", "apple-touch-icon.png", "offline.html", "offline-clock.svg"],
       manifest: {
         id: "/",
         name: "时间记录器",
@@ -51,7 +51,7 @@ export default defineConfig({
         // Let navigation requests reach the network first so an offline launch
         // gets the dedicated fallback instead of a partially working auth UI.
         navigateFallback: null,
-        globPatterns: ["**/*.{js,css,woff,woff2}"],
+        globPatterns: ["**/*.{js,css,svg,woff,woff2}"],
         runtimeCaching: [
           {
             urlPattern: ({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith("/api/"),

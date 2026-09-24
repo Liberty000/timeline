@@ -91,7 +91,7 @@ export function AnnualLeaveEditDialog({ record, onClose, onSave, onDelete }: Ann
         aria-labelledby="leave-dialog-title"
         aria-describedby={isConfirmingDelete ? "leave-delete-description" : undefined}
         onKeyDown={handleKeyDown}
-        className="w-full rounded-t-[2rem] border border-white bg-[#fbfdf9] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl sm:max-w-md sm:rounded-[2rem] sm:p-6"
+        className="w-full rounded-t-[2rem] border border-line bg-paper p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl sm:max-w-md sm:rounded-[2rem] sm:p-6"
       >
         {isConfirmingDelete ? (
           <div>
@@ -127,7 +127,7 @@ export function AnnualLeaveEditDialog({ record, onClose, onSave, onDelete }: Ann
           <form onSubmit={(event) => void handleSubmit(event)}>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-bold tracking-[0.2em] text-emerald-600">REST DAY</p>
+                <p className="text-xs font-bold tracking-[0.2em] text-bluebird">REST DAY</p>
                 <h2 id="leave-dialog-title" className="mt-1 text-xl font-bold text-slate-800">
                   编辑休息记录
                 </h2>
@@ -153,7 +153,7 @@ export function AnnualLeaveEditDialog({ record, onClose, onSave, onDelete }: Ann
                 type="date"
                 value={leaveDate}
                 onChange={(event) => setLeaveDate(event.target.value)}
-                className="relative w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100"
+                className="relative w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm font-semibold text-ink outline-none transition focus:border-pine focus:ring-4 focus:ring-sage"
               />
             </div>
 
@@ -163,7 +163,13 @@ export function AnnualLeaveEditDialog({ record, onClose, onSave, onDelete }: Ann
                 {([1, 0.5] as const).map((value) => (
                   <label
                     key={value}
-                    className={`cursor-pointer rounded-xl px-3 py-2.5 text-center text-sm font-bold transition ${dayCount === value ? "bg-white text-emerald-700 shadow-sm" : "text-slate-400"}`}
+                    className={`cursor-pointer rounded-xl px-3 py-2.5 text-center text-sm font-bold transition ${
+                      dayCount === value
+                        ? value === 1
+                          ? "bg-white text-pine shadow-sm"
+                          : "bg-white text-lilac shadow-sm"
+                        : "text-slate-400"
+                    }`}
                   >
                     <input
                       type="radio"
@@ -197,7 +203,7 @@ export function AnnualLeaveEditDialog({ record, onClose, onSave, onDelete }: Ann
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-md shadow-emerald-100 hover:bg-emerald-700 disabled:cursor-wait disabled:opacity-60"
+                className="flex-1 rounded-2xl bg-pine px-4 py-3 text-sm font-bold text-white shadow-md shadow-pine/15 hover:bg-pine-deep disabled:cursor-wait disabled:opacity-60"
               >
                 {isSubmitting ? "保存中…" : "保存修改"}
               </button>

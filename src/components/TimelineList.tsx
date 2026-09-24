@@ -1,6 +1,6 @@
 import React from "react"
 import type { TimelineEvent } from "../types"
-import { GripVerticalIcon, LeafIcon } from "./Icons"
+import { Icon } from "./Icon"
 import TimelineItem from "./TimelineItem"
 
 interface TimelineListProps {
@@ -95,23 +95,23 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery,
     <div className="space-y-3 md:space-y-4">
       {/* Title & Sorting Bar */}
       <div className="flex items-center justify-between px-1">
-        <div className="flex items-center gap-1.5 text-slate-800">
-          <span className="cute-display text-xl font-bold tracking-normal text-[#2d261f] md:text-base md:text-slate-800">我的时间线</span>
-          <LeafIcon size={16} className="text-emerald-500" />
+        <div className="flex items-center gap-1.5 text-ink">
+          <span className="cute-display text-xl font-bold tracking-normal md:text-base">我的时间线</span>
+          <Icon name="leaf" size={16} className="text-pine" />
         </div>
 
         {/* Sorting Dropdown */}
         <div className="relative" ref={menuRef}>
           <button
             onClick={() => setShowSortMenu(!showSortMenu)}
-            className="flex items-center gap-1 text-xs font-bold text-blue-500 hover:text-blue-600 transition-colors duration-300 select-none cursor-pointer focus:outline-none"
+            className="flex cursor-pointer select-none items-center gap-1 text-xs font-bold text-bluebird transition-colors duration-300 hover:text-lilac focus-visible:outline-2 focus-visible:outline-bluebird"
           >
             {sortOrder === "custom" ? "自定义" : sortOrder === "latest" ? "最新" : "最早"}
             <span className={`text-[10px] transition-transform duration-300 ${showSortMenu ? "rotate-180" : ""}`}>▼</span>
           </button>
 
           {showSortMenu && (
-            <div className="absolute right-0 mt-2 w-28 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-100 shadow-xl py-1.5 z-30 animate-fadeIn">
+            <div className="absolute right-0 z-30 mt-2 w-28 animate-fadeIn rounded-2xl border border-line bg-paper py-1.5 shadow-xl">
               <button
                 onClick={() => {
                   setSortOrder("custom")
@@ -119,8 +119,8 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery,
                 }}
                 className={`w-full px-4 py-2 text-left text-xs font-semibold transition-colors duration-300 ${
                   sortOrder === "custom"
-                    ? "bg-blue-50/50 text-blue-600 font-bold"
-                    : "text-slate-500 hover:bg-slate-50/80 hover:text-slate-800"
+                    ? "bg-sage text-pine-deep font-bold"
+                    : "text-muted-ink hover:bg-sage/60 hover:text-ink"
                 }`}
               >
                 自定义排序
@@ -132,8 +132,8 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery,
                 }}
                 className={`w-full px-4 py-2 text-left text-xs font-semibold transition-colors duration-300 ${
                   sortOrder === "latest"
-                    ? "bg-blue-50/50 text-blue-600 font-bold"
-                    : "text-slate-500 hover:bg-slate-50/80 hover:text-slate-800"
+                    ? "bg-sage text-pine-deep font-bold"
+                    : "text-muted-ink hover:bg-sage/60 hover:text-ink"
                 }`}
               >
                 最新时间
@@ -145,8 +145,8 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery,
                 }}
                 className={`w-full px-4 py-2 text-left text-xs font-semibold transition-colors duration-300 ${
                   sortOrder === "oldest"
-                    ? "bg-blue-50/50 text-blue-600 font-bold"
-                    : "text-slate-500 hover:bg-slate-50/80 hover:text-slate-800"
+                    ? "bg-sage text-pine-deep font-bold"
+                    : "text-muted-ink hover:bg-sage/60 hover:text-ink"
                 }`}
               >
                 最早时间
@@ -164,10 +164,10 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery,
               <div
                 onPointerDown={() => setDragEnabledIndex(index)}
                 onPointerUp={() => setDragEnabledIndex(null)}
-                className="flex items-center justify-center shrink-0 w-8 bg-slate-50/40 hover:bg-slate-100/60 border-r border-slate-100/40 text-slate-350 hover:text-slate-500 cursor-grab active:cursor-grabbing transition-all duration-300 select-none"
+                className="flex w-8 shrink-0 cursor-grab select-none items-center justify-center border-r border-line bg-sage/40 text-muted-ink/60 transition-all duration-300 hover:bg-sage hover:text-ink active:cursor-grabbing"
                 title="按住拖拽排序"
               >
-                <GripVerticalIcon size={22} />
+                <Icon name="grip-vertical" size={22} />
               </div>
             ) : null
             return (
@@ -185,10 +185,10 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery,
           })}
         </div>
       ) : (
-        <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-100 bg-white/50 p-5 py-12 text-center md:rounded-3xl md:p-6 md:py-16">
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-white/50 p-5 py-12 text-center md:rounded-3xl md:p-6 md:py-16">
           <span className="text-3xl mb-3">🍃</span>
-          <p className="text-slate-400 text-sm font-semibold mb-1">{searchQuery ? "未找到匹配的时间事件" : "还没有记录的时间事件"}</p>
-          <p className="text-slate-300 text-xs">{searchQuery ? "请尝试更改搜索词" : "在上方输入标题并保存以开始记录"}</p>
+          <p className="mb-1 text-sm font-semibold text-muted-ink">{searchQuery ? "未找到匹配的时间事件" : "还没有记录的时间事件"}</p>
+          <p className="text-xs text-muted-ink/80">{searchQuery ? "请尝试更改搜索词" : "在上方输入标题并保存以开始记录"}</p>
         </div>
       )}
     </div>

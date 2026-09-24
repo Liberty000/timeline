@@ -14,8 +14,8 @@ export function Switch({ checked, onCheckedChange, disabled = false, label }: Sw
       aria-label={label}
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
-      className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 shadow-inner transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 disabled:cursor-not-allowed disabled:opacity-50 ${
-        checked ? "bg-sky-500" : "bg-slate-200"
+      className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 shadow-inner transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine disabled:cursor-not-allowed disabled:opacity-50 ${
+        checked ? "bg-pine" : "bg-line"
       } ${disabled ? "" : "cursor-pointer"}`}
     >
       <span

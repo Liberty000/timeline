@@ -1,7 +1,7 @@
 import React from "react"
 import type { CreateEventInput } from "../types"
 import { getLocalTodayStr } from "../utils/date"
-import { AlignLeftIcon, CalendarIcon, PencilIcon, SaveFlowerIcon } from "./Icons"
+import { Icon } from "./Icon"
 import { Switch } from "./Switch"
 
 export interface EventFormProps {
@@ -63,28 +63,28 @@ export const EventForm: React.FC<EventFormProps> = ({ initialData, onSubmit, sub
   return (
     <form onSubmit={handleSubmit} className="relative space-y-3.5 md:space-y-4">
       {/* Title Input */}
-      <div className="relative flex items-center gap-2 rounded-xl border border-slate-100/80 bg-[#fbfcfb]/85 px-3 py-3 shadow-inner shadow-slate-100/45 transition-all duration-300 focus-within:border-sky-300 focus-within:ring-2 focus-within:ring-sky-100/60 md:gap-3 md:rounded-2xl md:px-4">
-        <PencilIcon className="shrink-0 text-slate-400" size={18} />
+      <div className="relative flex items-center gap-2 rounded-xl border border-line bg-white/75 px-3 py-3 transition-all duration-300 focus-within:border-pine/50 focus-within:ring-2 focus-within:ring-sage md:gap-3 md:rounded-2xl md:px-4">
+        <Icon name="pencil" className="shrink-0 text-muted-ink" size={18} />
         <input
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value.slice(0, 20))}
           placeholder="输入标题"
-          className="w-full min-w-0 border-none bg-transparent text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none"
+          className="w-full min-w-0 border-none bg-transparent text-sm font-medium text-ink placeholder:text-muted-ink/70 focus:outline-none"
           required
         />
-        <span className="shrink-0 text-xs font-semibold text-slate-300">{title.length}/20</span>
+        <span className="shrink-0 text-xs font-semibold text-muted-ink/70">{title.length}/20</span>
       </div>
 
       {/* Date Input */}
       <div className="w-full">
-        <div className="relative flex items-center gap-2 rounded-xl border border-slate-100/80 bg-[#fbfcfb]/85 px-3 py-3 shadow-inner shadow-slate-100/45 transition-all duration-300 focus-within:border-sky-300 focus-within:ring-2 focus-within:ring-sky-100/60 md:gap-3 md:rounded-2xl md:px-4">
-          <CalendarIcon className="shrink-0 text-slate-400" size={18} />
+        <div className="relative flex items-center gap-2 rounded-xl border border-line bg-white/75 px-3 py-3 transition-all duration-300 focus-within:border-pine/50 focus-within:ring-2 focus-within:ring-sage md:gap-3 md:rounded-2xl md:px-4">
+          <Icon name="calendar" className="shrink-0 text-muted-ink" size={18} />
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full cursor-pointer border-none bg-transparent text-sm font-semibold text-[#2f4054] focus:outline-none"
+            className="w-full cursor-pointer border-none bg-transparent text-sm font-semibold text-ink focus:outline-none"
             required
           />
         </div>
@@ -93,17 +93,17 @@ export const EventForm: React.FC<EventFormProps> = ({ initialData, onSubmit, sub
       {/* Optional Stop Date Input */}
       <div className="w-full">
         <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-semibold text-slate-500">计时停止日期</span>
+          <span className="text-xs font-semibold text-muted-ink">计时停止日期</span>
           <Switch checked={isStopDateEnabled} onCheckedChange={setIsStopDateEnabled} label="启用计时停止日期" />
         </div>
         {isStopDateEnabled && (
-          <div className="relative mt-1.5 flex items-center gap-2 rounded-xl border border-slate-100/80 bg-[#fbfcfb]/85 px-3 py-3 shadow-inner shadow-slate-100/45 transition-all duration-300 focus-within:border-sky-300 focus-within:ring-2 focus-within:ring-sky-100/60 md:gap-3 md:rounded-2xl md:px-4">
-            <CalendarIcon className="shrink-0 text-slate-400" size={18} />
+          <div className="relative mt-1.5 flex items-center gap-2 rounded-xl border border-line bg-white/75 px-3 py-3 transition-all duration-300 focus-within:border-pine/50 focus-within:ring-2 focus-within:ring-sage md:gap-3 md:rounded-2xl md:px-4">
+            <Icon name="calendar" className="shrink-0 text-muted-ink" size={18} />
             <input
               type="date"
               value={stopDate}
               onChange={(e) => setStopDate(e.target.value)}
-              className="w-full cursor-pointer border-none bg-transparent text-sm font-semibold text-[#2f4054] focus:outline-none"
+              className="w-full cursor-pointer border-none bg-transparent text-sm font-semibold text-ink focus:outline-none"
             />
           </div>
         )}
@@ -111,14 +111,14 @@ export const EventForm: React.FC<EventFormProps> = ({ initialData, onSubmit, sub
 
       {/* Notes Textarea */}
       <div className="w-full">
-        <div className="relative flex items-start gap-2 rounded-xl border border-slate-100/80 bg-[#fbfcfb]/85 px-3 py-3 shadow-inner shadow-slate-100/45 transition-all duration-300 focus-within:border-sky-300 focus-within:ring-2 focus-within:ring-sky-100/60 md:gap-3 md:rounded-2xl md:px-4">
-          <AlignLeftIcon className="shrink-0 text-slate-400 mt-0.5" size={18} />
+        <div className="relative flex items-start gap-2 rounded-xl border border-line bg-white/75 px-3 py-3 transition-all duration-300 focus-within:border-pine/50 focus-within:ring-2 focus-within:ring-sage md:gap-3 md:rounded-2xl md:px-4">
+          <Icon name="align-left" className="mt-0.5 shrink-0 text-muted-ink" size={18} />
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="添加备注（选填）"
             rows={2}
-            className="w-full resize-none border-none bg-transparent text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none"
+            className="w-full resize-none border-none bg-transparent text-sm font-medium text-ink placeholder:text-muted-ink/70 focus:outline-none"
           />
         </div>
       </div>
@@ -131,14 +131,14 @@ export const EventForm: React.FC<EventFormProps> = ({ initialData, onSubmit, sub
         <button
           type="submit"
           disabled={isSaving}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#28bce8] to-[#4b86f5] py-3.5 text-sm font-bold tracking-widest text-white shadow-md shadow-sky-200/60 transition-all duration-300 hover:from-sky-500 hover:to-blue-600 hover:shadow-lg active:scale-[0.98] disabled:pointer-events-none disabled:opacity-75 cursor-pointer"
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-pine py-3.5 text-sm font-bold tracking-widest text-white shadow-md shadow-pine/20 transition-all duration-300 hover:bg-pine-deep hover:shadow-lg active:scale-[0.98] disabled:pointer-events-none disabled:opacity-75"
         >
           {isSaving ? (
             <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
           ) : (
             <>
               {submitButtonText}
-              <SaveFlowerIcon size={16} className="animate-pulse" />
+              <Icon name="save-flower" size={16} className="animate-pulse text-bluebird-line" />
             </>
           )}
         </button>
@@ -152,7 +152,7 @@ export const EventForm: React.FC<EventFormProps> = ({ initialData, onSubmit, sub
             type="button"
             onClick={onCancel}
             disabled={isSaving}
-            className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 text-sm font-bold tracking-widest text-slate-500 hover:bg-slate-50 transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 cursor-pointer"
+            className="w-full cursor-pointer rounded-2xl border border-line bg-white py-3.5 text-sm font-bold tracking-widest text-muted-ink transition hover:bg-sage active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
           >
             取消
           </button>

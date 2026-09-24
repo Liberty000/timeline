@@ -28,14 +28,14 @@ export function PendingLeavePanel({
 
   if (changeCount === 0) {
     return (
-      <div className="mt-4 rounded-3xl border border-dashed border-emerald-200 bg-emerald-50/55 px-5 py-4 text-sm leading-6 text-emerald-800">
+      <div className="mt-4 rounded-3xl border border-dashed border-pine-line bg-sage/55 px-5 py-4 text-sm leading-6 text-pine-deep">
         点击空白日期可添加休息记录；点击已记录日期会将其标记为待删除。
       </div>
     )
   }
 
   return (
-    <section aria-labelledby="pending-heading" className="mt-4 rounded-3xl border border-sky-100 bg-white/88 p-4 shadow-sm">
+    <section aria-labelledby="pending-heading" className="mt-4 rounded-3xl border border-line bg-paper/90 p-4 shadow-sm">
       <div className="flex items-center justify-between gap-3">
         <div>
           <h3 id="pending-heading" className="font-bold text-slate-800">
@@ -60,7 +60,7 @@ export function PendingLeavePanel({
             type="button"
             disabled={isSaving}
             onClick={onSave}
-            className="rounded-full bg-sky-500 px-4 py-2 text-sm font-bold text-white shadow-md shadow-sky-100 transition hover:bg-sky-600 disabled:cursor-wait disabled:opacity-60"
+            className="rounded-full bg-pine px-4 py-2 text-sm font-bold text-white shadow-md shadow-pine/15 transition hover:bg-pine-deep disabled:cursor-wait disabled:opacity-60"
           >
             {isSaving ? "保存中…" : "保存全部"}
           </button>
@@ -75,7 +75,7 @@ export function PendingLeavePanel({
               type="button"
               onClick={() => onToggle(record.leave_date)}
               aria-label={`将 ${record.leave_date} 切换为${record.day_count === 1 ? "半天" : "全天"}`}
-              className={`rounded-full px-3 py-1 text-xs font-bold transition ${record.day_count === 1 ? "bg-[#e7f5ee] text-[#3f7d62]" : "bg-amber-100 text-amber-800"}`}
+              className={`rounded-full px-3 py-1 text-xs font-bold transition ${record.day_count === 1 ? "bg-sage text-pine" : "bg-lilac-soft text-lilac"}`}
             >
               {record.day_count === 1 ? "全天 1" : "半天 0.5"}
             </button>
