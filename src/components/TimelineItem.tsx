@@ -26,9 +26,7 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
 
   const durationParts: string[] = []
   if (!isToday) {
-    if (isFuture) {
-      durationParts.push("剩余")
-    }
+    durationParts.push(isFuture ? "剩余" : "已过")
     if (years > 0) {
       durationParts.push(`${years}年`)
     }
