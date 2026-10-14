@@ -86,26 +86,49 @@ export default function AnnualLeavePage() {
     return () => window.clearTimeout(timer)
   }, [loadRecords, year])
 
-  function requestYearChange(nextYear: number) {
-    if (nextYear < 1900 || nextYear > 9999 || nextYear === year) {
+  function requestYearChange(nextYear: number, targetMonth?: number) {
+    if (nextYear < 1900 || nextYear > 9999 || (nextYear === year && targetMonth === undefined)) {
       return
     }
     if (
+      nextYear !== year &&
       (pending.length > 0 || pendingDeletions.length > 0) &&
       !window.confirm("当前有未保存的变更，切换年份会放弃这些内容。确定继续吗？")
     ) {
       return
     }
-    setPending([])
-    setPendingDeletions([])
-    setRecords([])
-    setTotalDays(0)
-    setEditingRecord(null)
-    setIsLoading(true)
-    setSaveError("")
-    setStatusMessage("")
-    setYear(nextYear)
-    setMonth(nextYear === currentYear ? now.getMonth() : month)
+    if (nextYear !== year) {
+      setPending([])
+      setPendingDeletions([])
+      setRecords([])
+      setTotalDays(0)
+      setEditingRecord(null)
+      setIsLoading(true)
+      setSaveError("")
+      setStatusMessage("")
+      setYear(nextYear)
+    }
+    if (targetMonth !== undefined) {
+      setMonth(targetMonth)
+    } else if (nextYear !== year) {
+      setMonth(nextYear === currentYear ? now.getMonth() : month)
+    }
+  }
+
+  function handlePrevMonth() {
+    if (month > 0) {
+      setMonth(month - 1)
+    } else if (year > 1900) {
+      requestYearChange(year - 1, 11)
+    }
+  }
+
+  function handleNextMonth() {
+    if (month < 11) {
+      setMonth(month + 1)
+    } else if (year < 9999) {
+      requestYearChange(year + 1, 0)
+    }
   }
 
   function handleSelectDate(date: string) {
@@ -381,6 +404,8 @@ export default function AnnualLeavePage() {
                 pending={pending}
                 pendingDeletions={pendingDeletions}
                 onMonthChange={setMonth}
+                onPrevMonth={handlePrevMonth}
+                onNextMonth={handleNextMonth}
                 onSelectDate={handleSelectDate}
                 onToggleDelete={handleTogglePendingDeletion}
               />

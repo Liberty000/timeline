@@ -10,6 +10,8 @@ interface AnnualLeaveCalendarProps {
   pending: AnnualLeaveInput[]
   pendingDeletions: AnnualLeaveRecord[]
   onMonthChange: (month: number) => void
+  onPrevMonth?: () => void
+  onNextMonth?: () => void
   onSelectDate: (date: string) => void
   onToggleDelete: (record: AnnualLeaveRecord) => void
 }
@@ -65,6 +67,8 @@ export function AnnualLeaveCalendar({
   pending,
   pendingDeletions,
   onMonthChange,
+  onPrevMonth,
+  onNextMonth,
   onSelectDate,
   onToggleDelete,
 }: AnnualLeaveCalendarProps) {
@@ -112,6 +116,24 @@ export function AnnualLeaveCalendar({
     monthTriggerRef.current?.focus()
   }
 
+  function handlePrev() {
+    setIsMonthPickerOpen(false)
+    if (onPrevMonth) {
+      onPrevMonth()
+    } else {
+      onMonthChange(month - 1)
+    }
+  }
+
+  function handleNext() {
+    setIsMonthPickerOpen(false)
+    if (onNextMonth) {
+      onNextMonth()
+    } else {
+      onMonthChange(month + 1)
+    }
+  }
+
   return (
     <section
       aria-labelledby="calendar-heading"
@@ -121,11 +143,8 @@ export function AnnualLeaveCalendar({
         <button
           type="button"
           aria-label="上一个月"
-          disabled={month === 0}
-          onClick={() => {
-            setIsMonthPickerOpen(false)
-            onMonthChange(month - 1)
-          }}
+          disabled={year <= 1900 && month === 0}
+          onClick={handlePrev}
           className="flex size-11 shrink-0 items-center justify-center rounded-tile border border-pine-line bg-sage text-pine-muted shadow-soft transition hover:-translate-y-0.5 hover:bg-pine-tint hover:text-pine-deep active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0"
         >
           <Icon name="chevron-left" size={23} className="block" />
@@ -186,11 +205,8 @@ export function AnnualLeaveCalendar({
         <button
           type="button"
           aria-label="下一个月"
-          disabled={month === 11}
-          onClick={() => {
-            setIsMonthPickerOpen(false)
-            onMonthChange(month + 1)
-          }}
+          disabled={year >= 9999 && month === 11}
+          onClick={handleNext}
           className="flex size-11 shrink-0 items-center justify-center rounded-tile border border-pine-line bg-sage text-pine-muted shadow-soft transition hover:-translate-y-0.5 hover:bg-pine-tint hover:text-pine-deep active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0"
         >
           <Icon name="chevron-right" size={23} className="block" />
