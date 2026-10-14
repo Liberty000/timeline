@@ -3,6 +3,7 @@ import AddEventForm from "../components/AddEventForm"
 import { DetailEditModal } from "../components/DetailEditModal"
 import Header from "../components/Header"
 import TimelineList from "../components/TimelineList"
+import { Button, useToast } from "../components/ui"
 import { ApiErrorSchema, TimelineEventSchema, TimelineEventsSchema } from "../contracts/events"
 import type { CreateEventInput, TimelineEvent } from "../types"
 
@@ -16,7 +17,8 @@ async function parseJsonResponse<T>(res: Response, schema: { parse: (data: unkno
   return schema.parse(await res.json())
 }
 
-export const RecordPage: React.FC = () => {
+export function RecordPage() {
+  const toast = useToast()
   const [events, setEvents] = React.useState<TimelineEvent[]>([])
   const [activeModalEvent, setActiveModalEvent] = React.useState<TimelineEvent | null>(null)
   const [isLoading, setIsLoading] = React.useState(true)
@@ -148,7 +150,7 @@ export const RecordPage: React.FC = () => {
     } catch (err) {
       console.error("Failed to reorder events:", err)
       setEvents(originalEvents)
-      alert("保存排序失败，已恢复原顺序")
+      toast.error("保存排序失败，已恢复原顺序")
     }
   }
 
@@ -164,7 +166,7 @@ export const RecordPage: React.FC = () => {
         </div>
 
         {/* Right Column (List) */}
-        <div className="min-h-[320px] rounded-[1.35rem] border border-line/80 bg-paper/90 p-3 shadow-[0_18px_46px_rgba(38,65,51,0.07)] md:min-h-[500px] md:rounded-[32px] md:p-8 lg:col-span-8">
+        <div className="min-h-[320px] rounded-card border border-line/80 bg-paper/90 p-3 shadow-card md:min-h-[500px] md:p-8 lg:col-span-8">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-32 space-y-4">
               <span className="w-8 h-8 border-4 border-pine border-t-transparent rounded-full animate-spin" />
@@ -173,15 +175,16 @@ export const RecordPage: React.FC = () => {
           ) : errorMsg ? (
             <div className="flex flex-col items-center justify-center py-32 text-center">
               <span className="text-3xl mb-3">⚠️</span>
-              <p className="text-rose-500 font-bold text-sm mb-2">{errorMsg}</p>
-              <button
+              <p className="text-danger font-bold text-sm mb-2">{errorMsg}</p>
+              <Button
+                variant="primary"
+                size="sm"
                 onClick={() => {
                   void fetchEvents(true)
                 }}
-                className="rounded-full bg-pine px-4 py-2 text-xs font-semibold text-white shadow-md shadow-pine/15 transition-all hover:bg-pine-deep active:scale-95"
               >
                 重试加载
-              </button>
+              </Button>
             </div>
           ) : (
             <TimelineList

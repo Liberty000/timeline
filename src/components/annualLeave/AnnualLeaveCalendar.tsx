@@ -41,10 +41,10 @@ function dayStateClasses(
   isToday: boolean
 ) {
   if (isPendingDeletion) {
-    return "border-rose-200 bg-rose-50 text-rose-500 line-through decoration-2 hover:bg-rose-100"
+    return "border-danger-line bg-danger-soft text-danger line-through decoration-2 hover:bg-danger-line/30"
   }
   if (isPending) {
-    return "border-pine bg-pine text-white shadow-md shadow-pine/15 hover:bg-pine-deep"
+    return "border-pine bg-pine text-white shadow-pine hover:bg-pine-deep"
   }
   if (dayCount === 1) {
     return `${isFutureRecord ? "border-dashed border-pine/40" : "border-pine-line"} bg-sage text-pine hover:bg-pine-tint`
@@ -115,7 +115,7 @@ export function AnnualLeaveCalendar({
   return (
     <section
       aria-labelledby="calendar-heading"
-      className="rounded-[1.75rem] border border-line/80 bg-paper/90 p-4 shadow-[0_20px_55px_rgba(38,65,51,0.1)] sm:p-6"
+      className="rounded-card border border-line/80 bg-paper/90 p-4 shadow-card sm:p-6"
     >
       <div className="mb-5 flex items-center justify-between gap-3">
         <button
@@ -126,7 +126,7 @@ export function AnnualLeaveCalendar({
             setIsMonthPickerOpen(false)
             onMonthChange(month - 1)
           }}
-          className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-pine-line bg-sage text-pine-muted shadow-sm transition hover:-translate-y-0.5 hover:bg-pine-tint hover:text-pine-deep active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0"
+          className="flex size-11 shrink-0 items-center justify-center rounded-tile border border-pine-line bg-sage text-pine-muted shadow-soft transition hover:-translate-y-0.5 hover:bg-pine-tint hover:text-pine-deep active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0"
         >
           <Icon name="chevron-left" size={23} className="block" />
         </button>
@@ -139,7 +139,7 @@ export function AnnualLeaveCalendar({
               aria-expanded={isMonthPickerOpen}
               aria-controls="month-picker"
               onClick={() => setIsMonthPickerOpen((isOpen) => !isOpen)}
-              className="group inline-flex min-w-24 items-center justify-center gap-1.5 rounded-xl border border-pine-line bg-sage px-3 py-1.5 text-xl font-bold tracking-tight text-pine shadow-sm transition hover:bg-pine-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2"
+              className="group inline-flex min-w-24 items-center justify-center gap-1.5 rounded-tag border border-pine-line bg-sage px-3 py-1.5 text-xl font-bold tracking-tight text-pine shadow-soft transition hover:bg-pine-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2"
             >
               {monthName(month)}
               <span
@@ -157,11 +157,11 @@ export function AnnualLeaveCalendar({
               ref={monthPickerRef}
               role="dialog"
               aria-label={`${year} 年月份快捷选择`}
-              className="absolute left-1/2 top-full z-30 mt-3 w-72 -translate-x-1/2 rounded-3xl border border-pine-line bg-paper p-3 shadow-[0_20px_50px_rgba(38,65,51,0.16)]"
+              className="absolute left-1/2 top-full z-30 mt-3 w-72 -translate-x-1/2 rounded-card-sm border border-pine-line bg-paper p-3 shadow-modal"
             >
               <div className="mb-2 flex items-center justify-between px-2 py-1">
                 <span className="text-xs font-bold tracking-[0.18em] text-bluebird">选择月份</span>
-                <span className="text-xs font-semibold text-slate-400">{year} 年</span>
+                <span className="text-xs font-semibold text-subtle-ink">{year} 年</span>
               </div>
               <div className="grid grid-cols-3 gap-1.5">
                 {Array.from({ length: 12 }, (_, index) => (
@@ -170,9 +170,9 @@ export function AnnualLeaveCalendar({
                     type="button"
                     aria-current={index === month ? "true" : undefined}
                     onClick={() => selectMonth(index)}
-                    className={`rounded-2xl px-3 py-2.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine ${
+                    className={`rounded-tag px-3 py-2.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine ${
                       index === month
-                        ? "bg-sage text-pine shadow-sm ring-1 ring-pine-line"
+                        ? "bg-sage text-pine shadow-soft ring-1 ring-pine-line"
                         : "text-muted-ink hover:bg-sage/65 hover:text-pine"
                     }`}
                   >
@@ -191,7 +191,7 @@ export function AnnualLeaveCalendar({
             setIsMonthPickerOpen(false)
             onMonthChange(month + 1)
           }}
-          className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-pine-line bg-sage text-pine-muted shadow-sm transition hover:-translate-y-0.5 hover:bg-pine-tint hover:text-pine-deep active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0"
+          className="flex size-11 shrink-0 items-center justify-center rounded-tile border border-pine-line bg-sage text-pine-muted shadow-soft transition hover:-translate-y-0.5 hover:bg-pine-tint hover:text-pine-deep active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0"
         >
           <Icon name="chevron-right" size={23} className="block" />
         </button>
@@ -202,7 +202,7 @@ export function AnnualLeaveCalendar({
           <div
             key={weekday}
             aria-hidden="true"
-            className={`pb-2 text-center text-xs font-bold ${index > 4 ? "text-rose-400" : "text-slate-400"}`}
+            className={`pb-2 text-center text-xs font-bold ${index > 4 ? "text-danger/80" : "text-subtle-ink"}`}
           >
             {weekday}
           </div>
@@ -233,13 +233,13 @@ export function AnnualLeaveCalendar({
               aria-label={`${calendarDay.date}，${stateLabel}`}
               aria-pressed={isPending || isPendingDeletion}
               onClick={() => (record ? onToggleDelete(record) : onSelectDate(calendarDay.date))}
-              className={`relative aspect-5/4 min-h-10 rounded-2xl border text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 ${dayStateClasses(record?.day_count, isPending, isPendingDeletion, isFutureRecord, calendarDay.date === currentDate)}`}
+              className={`relative aspect-5/4 min-h-10 rounded-tile border text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 ${dayStateClasses(record?.day_count, isPending, isPendingDeletion, isFutureRecord, calendarDay.date === currentDate)}`}
             >
               {calendarDay.day}
               {isFutureDate && (record || isPending) && (
                 <span
-                  className="absolute right-0 top-0 grid w-5 h-3.5 place-items-center rounded-bl-md rounded-tr-[15px] border-b border-l border-pine/25 bg-sage text-[8px]
-                            leading-none text-pine sm:size-5 sm:rounded-bl-lg sm:text-[10px]"
+                  className="absolute right-0 top-0 grid w-5 h-3.5 place-items-center rounded-bl-badge rounded-tr-card-sm border-b border-l border-pine/25 bg-sage text-[8px]
+                            leading-none text-pine sm:size-5 sm:rounded-bl-badge sm:text-[10px]"
                 >
                   预
                 </span>
@@ -253,7 +253,7 @@ export function AnnualLeaveCalendar({
       </div>
 
       <div
-        className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500"
+        className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-line/60 pt-4 text-xs font-medium text-muted-ink"
         aria-label="月历图例"
       >
         <span className="flex items-center gap-1.5">
@@ -269,7 +269,7 @@ export function AnnualLeaveCalendar({
           待保存
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-rose-200" />
+          <span className="size-2.5 rounded-full bg-danger-line" />
           待删除
         </span>
       </div>

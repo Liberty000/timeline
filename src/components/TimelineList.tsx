@@ -10,7 +10,7 @@ interface TimelineListProps {
   onReorder: (reorderedEvents: TimelineEvent[]) => Promise<void>
 }
 
-export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery, onEdit, onReorder }) => {
+export function TimelineList({ events, searchQuery, onEdit, onReorder }: TimelineListProps) {
   const [localEvents, setLocalEvents] = React.useState<TimelineEvent[]>(events)
   const [prevEvents, setPrevEvents] = React.useState<TimelineEvent[]>(events)
   const [draggedIndex, setDraggedIndex] = React.useState<number | null>(null)
@@ -111,7 +111,7 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery,
           </button>
 
           {showSortMenu && (
-            <div className="absolute right-0 z-30 mt-2 w-28 animate-fadeIn rounded-2xl border border-line bg-paper py-1.5 shadow-xl">
+            <div className="absolute right-0 z-30 mt-2 w-28 animate-fadeIn rounded-card-sm border border-line bg-paper py-1.5 shadow-card">
               <button
                 onClick={() => {
                   setSortOrder("custom")
@@ -185,7 +185,7 @@ export const TimelineList: React.FC<TimelineListProps> = ({ events, searchQuery,
           })}
         </div>
       ) : (
-        <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-white/50 p-5 py-12 text-center md:rounded-3xl md:p-6 md:py-16">
+        <div className="flex flex-col items-center rounded-card border border-dashed border-line bg-white/50 p-5 py-12 text-center md:p-6 md:py-16">
           <span className="text-3xl mb-3">🍃</span>
           <p className="mb-1 text-sm font-semibold text-muted-ink">{searchQuery ? "未找到匹配的时间事件" : "还没有记录的时间事件"}</p>
           <p className="text-xs text-muted-ink/80">{searchQuery ? "请尝试更改搜索词" : "在上方输入标题并保存以开始记录"}</p>

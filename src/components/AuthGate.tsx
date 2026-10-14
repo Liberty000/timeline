@@ -121,7 +121,7 @@ export function AuthGate({ children }: React.PropsWithChildren): React.ReactNode
   if (isLoading || isGsiAuthenticating) {
     return (
       <div className="app-shell flex items-center justify-center px-6 text-muted-ink">
-        <div className="flex items-center gap-3 rounded-2xl border border-line bg-paper px-5 py-4 shadow-sm">
+        <div className="flex items-center gap-3 rounded-card-sm border border-line bg-paper px-5 py-4 shadow-soft">
           <span className="h-5 w-5 animate-spin rounded-full border-2 border-pine border-t-transparent" />
           <span className="text-sm font-semibold">
             {isGsiAuthenticating ? "正在进行 Google 登录验证..." : "正在确认登录状态..."}
@@ -135,8 +135,8 @@ export function AuthGate({ children }: React.PropsWithChildren): React.ReactNode
     return (
       <div className="app-shell relative flex px-4 py-10 text-ink">
         <main className="relative mx-auto flex w-full max-w-md flex-col justify-center">
-          <div className="rounded-[1.35rem] border border-line bg-paper/95 p-6 shadow-[0_18px_46px_rgba(38,65,51,0.08)] md:rounded-[32px] md:p-8">
-            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-sage text-pine shadow-inner">
+          <div className="rounded-card border border-line bg-paper/95 p-6 shadow-card md:p-8">
+            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-tile bg-sage text-pine shadow-inner-soft">
               <Icon name="clock" size={26} />
             </div>
             <h1 className="cute-display text-[3rem] leading-none tracking-normal text-ink">时间记录器</h1>
@@ -155,16 +155,16 @@ export function AuthGate({ children }: React.PropsWithChildren): React.ReactNode
                     setLoginError(null)
                     login()
                   }}
-                  className="flex h-12 w-full items-center justify-center gap-3 rounded-2xl bg-pine px-4 text-sm font-bold text-white shadow-lg shadow-pine/15 transition-all hover:-translate-y-0.5 hover:bg-pine-deep active:translate-y-0"
+                  className="flex h-12 w-full items-center justify-center gap-3 rounded-button bg-pine px-4 text-sm font-bold text-white shadow-pine transition-all hover:-translate-y-0.5 hover:bg-pine-deep active:translate-y-0"
                 >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-sm font-black text-slate-900">G</span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-sm font-black text-ink">G</span>
                   使用 Google 登录 (重定向)
                 </button>
               )}
             </div>
 
             {loginError && (
-              <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-600">
+              <div className="mt-4 rounded-card-sm border border-danger-line bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
                 {loginError === "email_not_allowed"
                   ? "该 Google 账号未被授权访问，请联系管理员。"
                   : "登录过程中发生错误，请稍后重试。"}

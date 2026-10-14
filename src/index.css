@@ -18,8 +18,42 @@
   --color-lilac: #73669f;
   --color-lilac-soft: #f1eef9;
   --color-lilac-line: #dcd5ec;
+  --color-danger: #cf4a4a;
+  --color-danger-deep: #b33939;
+  --color-danger-soft: #fdf3f2;
+  --color-danger-line: #f7d2cf;
+  --color-subtle-ink: #70847b;
+  --color-mist: #f2f7f4;
+  --color-scrim: rgba(20, 35, 29, 0.45);
+  --color-line-soft: #eaf1ed;
+
+  --radius-modal: 1.75rem;
+  --radius-card: 1.5rem;
+  --radius-card-sm: 1.25rem;
+  --radius-button: 1rem;
+  --radius-tile: 1rem;
+  --radius-tag: 0.75rem;
+  --radius-badge: 0.5rem;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 12px 32px rgba(38, 65, 51, 0.07);
+  --shadow-card-hover: 0 18px 40px rgba(38, 65, 51, 0.12);
+  --shadow-modal: 0 24px 60px rgba(25, 45, 36, 0.18);
+  --shadow-float: 0 8px 24px rgba(38, 65, 51, 0.08);
+  --shadow-soft: 0 2px 8px rgba(38, 65, 51, 0.05);
+  --shadow-inner-soft: inset 0 2px 4px rgba(38, 65, 51, 0.06);
+  --shadow-pine: 0 8px 24px rgba(47, 114, 91, 0.2);
+  --shadow-danger: 0 8px 24px rgba(207, 74, 74, 0.2);
+  --shadow-tabbar: 0 -8px 28px rgba(31, 73, 58, 0.08);
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
 
   --animate-fadeIn: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scaleUp: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-wiggle: wiggle 2s ease-in-out infinite;
   --animate-float-slow: float-slow 4s ease-in-out infinite;
   --animate-shake: shake 0.3s ease-in-out;
@@ -32,6 +66,17 @@
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleUp {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
     }
   }
 

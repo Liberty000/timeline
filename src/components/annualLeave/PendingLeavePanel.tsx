@@ -1,4 +1,5 @@
 import type { AnnualLeaveInput, AnnualLeaveRecord } from "../../contracts/annualLeave"
+import { Button } from "../ui/Button"
 import { formatLeaveDate } from "./dateUtils"
 
 interface PendingLeavePanelProps {
@@ -28,49 +29,51 @@ export function PendingLeavePanel({
 
   if (changeCount === 0) {
     return (
-      <div className="mt-4 rounded-3xl border border-dashed border-pine-line bg-sage/55 px-5 py-4 text-sm leading-6 text-pine-deep">
+      <div className="mt-4 rounded-card-sm border border-dashed border-pine-line bg-sage/55 px-5 py-4 text-sm leading-6 text-pine-deep">
         点击空白日期可添加休息记录；点击已记录日期会将其标记为待删除。
       </div>
     )
   }
 
   return (
-    <section aria-labelledby="pending-heading" className="mt-4 rounded-3xl border border-line bg-paper/90 p-4 shadow-sm">
+    <section aria-labelledby="pending-heading" className="mt-4 rounded-card-sm border border-line bg-paper/90 p-4 shadow-card">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h3 id="pending-heading" className="font-bold text-slate-800">
+          <h3 id="pending-heading" className="font-bold text-ink">
             待变更 · {changeCount} 个日期
           </h3>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-subtle-ink">
             {records.length > 0 && `新增 ${records.length} 条`}
             {records.length > 0 && deletions.length > 0 && " · "}
             {deletions.length > 0 && `删除 ${deletions.length} 条`}
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <button
+          <Button
             type="button"
+            variant="secondary"
+            size="sm"
             disabled={isSaving}
             onClick={onCancelAll}
-            className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             取消全部
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            disabled={isSaving}
+            variant="primary"
+            size="sm"
+            isLoading={isSaving}
             onClick={onSave}
-            className="rounded-full bg-pine px-4 py-2 text-sm font-bold text-white shadow-md shadow-pine/15 transition hover:bg-pine-deep disabled:cursor-wait disabled:opacity-60"
           >
-            {isSaving ? "保存中…" : "保存全部"}
-          </button>
+            保存全部
+          </Button>
         </div>
       </div>
 
       <ul className="mt-3 space-y-2">
         {records.map((record) => (
-          <li key={record.leave_date} className="flex flex-wrap items-center gap-2 rounded-2xl bg-slate-50 px-3 py-2.5">
-            <span className="mr-auto text-sm font-semibold text-slate-700">{formatLeaveDate(record.leave_date)}</span>
+          <li key={record.leave_date} className="flex flex-wrap items-center gap-2 rounded-button bg-mist px-3 py-2.5">
+            <span className="mr-auto text-sm font-semibold text-ink">{formatLeaveDate(record.leave_date)}</span>
             <button
               type="button"
               onClick={() => onToggle(record.leave_date)}
@@ -83,23 +86,23 @@ export function PendingLeavePanel({
               type="button"
               onClick={() => onRemove(record.leave_date)}
               aria-label={`移除 ${record.leave_date}`}
-              className="grid size-7 place-items-center rounded-full text-slate-400 transition hover:bg-rose-50 hover:text-rose-500"
+              className="grid size-7 place-items-center rounded-full text-subtle-ink transition hover:bg-danger-soft hover:text-danger"
             >
               ×
             </button>
           </li>
         ))}
         {deletions.map((record) => (
-          <li key={record.id} className="flex flex-wrap items-center gap-2 rounded-2xl border border-rose-100 bg-rose-50/70 px-3 py-2.5">
-            <span className="mr-auto text-sm font-semibold text-slate-600 line-through decoration-rose-300">
+          <li key={record.id} className="flex flex-wrap items-center gap-2 rounded-button border border-danger-line bg-danger-soft/70 px-3 py-2.5">
+            <span className="mr-auto text-sm font-semibold text-muted-ink line-through decoration-danger-line">
               {formatLeaveDate(record.leave_date)}
             </span>
-            <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-rose-500">待删除</span>
+            <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-danger">待删除</span>
             <button
               type="button"
               onClick={() => onRestoreDeletion(record.id)}
               aria-label={`取消待删除 ${record.leave_date}`}
-              className="grid size-7 place-items-center rounded-full text-slate-400 transition hover:bg-rose-100 hover:text-rose-500"
+              className="grid size-7 place-items-center rounded-full text-subtle-ink transition hover:bg-danger-line/40 hover:text-danger"
             >
               ×
             </button>
@@ -107,7 +110,7 @@ export function PendingLeavePanel({
         ))}
       </ul>
       {errorMessage && (
-        <p role="alert" className="mt-3 rounded-2xl bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-600">
+        <p role="alert" className="mt-3 rounded-button bg-danger-soft px-3 py-2 text-sm font-semibold text-danger">
           {errorMessage}
         </p>
       )}

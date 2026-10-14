@@ -262,15 +262,15 @@ export default function AnnualLeavePage() {
           <div className="px-1">
             <p className="text-xs font-bold tracking-[0.24em] text-bluebird">TAKE A BREATH</p>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">年假休息记录</h1>
-            <p className="mt-2 max-w-lg text-sm leading-6 text-slate-500">把认真休息的日子记下来。过去与未来，都算作这一年的留白。</p>
+            <p className="mt-2 max-w-lg text-sm leading-6 text-muted-ink">把认真休息的日子记下来。过去与未来，都算作这一年的留白。</p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2.5" aria-label="年份切换">
-              <div className="inline-flex items-center gap-1.5 rounded-[1.6rem] border-2 border-pine-line bg-white/88 p-1.5 shadow-[0_12px_30px_rgba(38,65,51,0.1)] backdrop-blur-sm">
+              <div className="inline-flex items-center gap-1.5 rounded-card-sm border-2 border-pine-line bg-white/88 p-1.5 shadow-float backdrop-blur-sm">
                 <button
                   type="button"
                   aria-label="查看上一年"
                   onClick={() => requestYearChange(year - 1)}
-                  className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-sage text-pine-muted transition hover:bg-pine-tint hover:text-pine-deep active:scale-95"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-tile bg-sage text-pine-muted transition hover:bg-pine-tint hover:text-pine-deep active:scale-95"
                 >
                   <Icon name="chevron-left" size={23} className="block" />
                 </button>
@@ -285,7 +285,7 @@ export default function AnnualLeavePage() {
                   type="button"
                   aria-label="查看下一年"
                   onClick={() => requestYearChange(year + 1)}
-                  className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-sage text-pine-muted transition hover:bg-pine-tint hover:text-pine-deep active:scale-95"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-tile bg-sage text-pine-muted transition hover:bg-pine-tint hover:text-pine-deep active:scale-95"
                 >
                   <Icon name="chevron-right" size={23} className="block" />
                 </button>
@@ -304,7 +304,7 @@ export default function AnnualLeavePage() {
 
           <section
             aria-label={`${year} 年休息统计`}
-            className="relative overflow-hidden rounded-[1.75rem] bg-pine-deep p-5 text-white shadow-[0_20px_45px_rgba(31,73,58,0.2)] sm:p-6"
+            className="relative overflow-hidden rounded-card bg-pine-deep p-5 text-white shadow-card sm:p-6"
           >
             <div className="pointer-events-none absolute -right-10 -top-14 size-40 rounded-full border-[24px] border-white/5" />
             <div className="relative flex flex-wrap items-end justify-between gap-4">
@@ -319,11 +319,11 @@ export default function AnnualLeavePage() {
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-2 text-center">
-                <div className="rounded-2xl bg-white/10 px-4 py-2.5 backdrop-blur-sm">
+                <div className="rounded-card-sm bg-white/10 px-4 py-2.5 backdrop-blur-sm">
                   <strong className="block text-xl tabular-nums">{fullDayCount}</strong>
                   <span className="text-xs text-sage">全天记录</span>
                 </div>
-                <div className="rounded-2xl bg-white/10 px-4 py-2.5 backdrop-blur-sm">
+                <div className="rounded-card-sm bg-white/10 px-4 py-2.5 backdrop-blur-sm">
                   <strong className="block text-xl tabular-nums">{halfDayCount}</strong>
                   <span className="text-xs text-sage">半天记录</span>
                 </div>
@@ -333,7 +333,7 @@ export default function AnnualLeavePage() {
         </header>
 
         {statusMessage && (
-          <div className="mb-4 flex items-center gap-3 rounded-2xl border border-pine-line bg-sage/90 px-4 py-2.5 text-sm font-semibold text-pine-deep">
+          <div className="mb-4 flex items-center gap-3 rounded-card-sm border border-pine-line bg-sage/90 px-4 py-2.5 text-sm font-semibold text-pine-deep">
             <p role="status" className="min-w-0 flex-1">
               {statusMessage}
             </p>
@@ -350,22 +350,22 @@ export default function AnnualLeavePage() {
 
         {isLoading ? (
           <div aria-label="正在加载休息记录" className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(21rem,0.92fr)]">
-            <div className="h-[34rem] animate-pulse rounded-[1.75rem] bg-white/70" />
-            <div className="h-[28rem] animate-pulse rounded-[1.75rem] bg-white/55" />
+            <div className="h-[34rem] animate-pulse rounded-card bg-white/70" />
+            <div className="h-[28rem] animate-pulse rounded-card bg-white/55" />
           </div>
         ) : loadError ? (
-          <div className="grid min-h-96 place-items-center rounded-[1.75rem] border border-rose-100 bg-white/75 p-8 text-center shadow-sm">
+          <div className="grid min-h-96 place-items-center rounded-card border border-danger-line bg-paper/75 p-8 text-center shadow-card">
             <div>
               <span aria-hidden="true" className="text-4xl">
                 🌧️
               </span>
-              <p role="alert" className="mt-3 font-bold text-rose-600">
+              <p role="alert" className="mt-3 font-bold text-danger">
                 {loadError}
               </p>
               <button
                 type="button"
                 onClick={() => void loadRecords(year)}
-                className="mt-4 rounded-full bg-pine px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-pine/15 hover:bg-pine-deep"
+                className="mt-4 rounded-button bg-pine px-5 py-2.5 text-sm font-bold text-white shadow-pine hover:bg-pine-deep"
               >
                 重新加载
               </button>

@@ -1,6 +1,6 @@
 import React from "react"
-import { AuthContext } from "../context/Context"
 import type { AuthUser } from "../types"
+import { AuthContext } from "./AuthContext"
 
 interface AuthMeResponse {
   user: AuthUser

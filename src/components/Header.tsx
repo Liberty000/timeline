@@ -1,7 +1,7 @@
 import React from "react"
 import { Icon } from "./Icon"
 
-export const Header: React.FC = () => {
+export function Header() {
   const [timeStr, setTimeStr] = React.useState("")
 
   React.useEffect(() => {
@@ -20,7 +20,7 @@ export const Header: React.FC = () => {
   }, [])
 
   return (
-    <div className="relative w-full select-none overflow-hidden rounded-2xl border border-line/80 bg-paper/85 p-5 shadow-[0_14px_36px_rgba(38,65,51,0.06)] md:rounded-3xl md:p-6">
+    <div className="relative w-full select-none overflow-hidden rounded-card border border-line/80 bg-paper/85 p-5 shadow-card md:p-6">
       <div className="flex items-start gap-3 md:gap-4">
         <div className="min-w-0">
           <div className="cute-display mb-2 flex min-w-0 items-center gap-2 text-base text-muted-ink md:mb-3">

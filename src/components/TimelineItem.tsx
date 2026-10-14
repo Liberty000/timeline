@@ -10,7 +10,7 @@ interface TimelineItemProps {
   dragHandle?: React.ReactNode
 }
 
-export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragHandle }) => {
+export function TimelineItem({ event, onEdit, dragHandle }: TimelineItemProps) {
   // Calculate elapsed time (or remaining time if in future)
   const { years, months, days, isFuture } = calculateDateDifference(event.date, event.stop_date)
   const totalDays = calculateTotalDaysDifference(event.date, event.stop_date)
@@ -38,7 +38,7 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
 
   return (
     <div
-      className={`group relative flex items-stretch overflow-hidden rounded-[1.2rem] border bg-linear-to-br ${theme.gradient} ${theme.cardBorder} shadow-[0_8px_20px_rgba(38,65,51,0.07)] transition-all duration-500 select-none hover:shadow-md ${theme.shadow} md:rounded-3xl`}
+      className={`group relative flex items-stretch overflow-hidden rounded-card border bg-linear-to-br ${theme.gradient} ${theme.cardBorder} shadow-float transition-all duration-500 select-none hover:shadow-card-hover ${theme.shadow}`}
     >
       {/* Left Vertical Drag Handle Bar */}
       {dragHandle}
@@ -55,7 +55,7 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
             <h4 className="min-w-0 wrap-break-word text-base font-bold leading-snug text-ink md:text-lg">{event.title}</h4>
             <p className="mt-0.5 text-xs font-bold leading-snug text-muted-ink md:text-sm">{formatChineseDate(event.date)}</p>
             {event.stop_date && (
-              <p className="mt-0.5 text-xs font-medium leading-snug text-slate-400 md:text-sm">
+              <p className="mt-0.5 text-xs font-medium leading-snug text-subtle-ink md:text-sm">
                 停止于 {formatChineseDate(event.stop_date)}
               </p>
             )}
@@ -77,10 +77,10 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
                       return num ? (
                         <span key={i} className="inline-flex items-baseline mr-0.5 md:mr-1.5">
                           <span className="text-xl font-black leading-none text-bluebird md:text-2xl">{num[0]}</span>
-                          <span className="ml-0.5 text-[11px] font-bold leading-none text-slate-500 md:text-slate-400">{unit}</span>
+                          <span className="ml-0.5 text-[11px] font-bold leading-none text-muted-ink md:text-subtle-ink">{unit}</span>
                         </span>
                       ) : (
-                        <span key={i} className="mr-1 text-xs font-bold leading-none text-slate-500 md:text-sm">
+                        <span key={i} className="mr-1 text-xs font-bold leading-none text-muted-ink md:text-sm">
                           {part}
                         </span>
                       )
@@ -98,7 +98,7 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
             <div className="flex items-center justify-center shrink-0 w-8 h-8">
               <button
                 onClick={() => onEdit(event)}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-sage text-pine shadow-inner transition-all duration-300 hover:bg-line active:scale-90"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-sage text-pine shadow-inner-soft transition-all duration-300 hover:bg-line active:scale-90"
                 title="查看与编辑"
               >
                 <Icon name="pencil" size={14} />
@@ -109,8 +109,8 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ event, onEdit, dragH
 
         {/* Bottom Half: Notes (Spans across the full width) */}
         {event.notes && (
-          <div className="z-10 border-t border-slate-100/60 pt-2 mt-0.5 select-text">
-            <p className="text-xs text-slate-500 font-medium leading-relaxed wrap-break-word whitespace-pre-wrap">{event.notes}</p>
+          <div className="z-10 border-t border-line/60 pt-2 mt-0.5 select-text">
+            <p className="text-xs text-muted-ink font-medium leading-relaxed wrap-break-word whitespace-pre-wrap">{event.notes}</p>
           </div>
         )}
       </div>

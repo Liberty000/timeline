@@ -23,10 +23,10 @@ export function TabNavigation() {
   return (
     <nav
       aria-label="主导航"
-      className="fixed inset-x-0 bottom-0 z-50 flex items-center gap-1 border-t border-line bg-paper/95 px-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_28px_rgba(31,73,58,0.08)] backdrop-blur-md md:sticky md:inset-auto md:top-0 md:h-dvh md:w-20 md:shrink-0 md:self-start md:flex-col md:items-stretch md:justify-start md:gap-2 md:border-r md:border-t-0 md:bg-paper/80 md:px-2 md:py-6 md:shadow-none xl:w-52 xl:px-4"
+      className="fixed inset-x-0 bottom-0 z-50 flex items-center gap-1 border-t border-line bg-paper/95 px-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 shadow-tabbar backdrop-blur-md md:sticky md:inset-auto md:top-0 md:h-dvh md:w-20 md:shrink-0 md:self-start md:flex-col md:items-stretch md:justify-start md:gap-2 md:border-r md:border-t-0 md:bg-paper/80 md:px-2 md:py-6 md:shadow-none xl:w-52 xl:px-4"
     >
       <div className="mb-5 hidden items-center justify-center gap-3 text-pine-deep md:flex xl:justify-start xl:px-2">
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-sage text-pine">
+        <span className="grid size-11 shrink-0 place-items-center rounded-tile bg-sage text-pine">
           <Icon name="leaf" size={23} />
         </span>
         <span className="hidden text-sm font-bold tracking-[0.12em] xl:block">时间记录器</span>
@@ -36,8 +36,8 @@ export function TabNavigation() {
           key={tab.to}
           to={tab.to}
           className={({ isActive }) =>
-            `flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 md:min-h-16 md:flex-none xl:min-h-12 xl:flex-row xl:justify-start xl:gap-3 xl:px-3 ${
-              isActive ? "bg-pine text-white shadow-sm shadow-pine/20" : "text-muted-ink hover:bg-sage hover:text-pine-deep"
+            `flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-tag px-1.5 py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 md:min-h-16 md:flex-none xl:min-h-12 xl:flex-row xl:justify-start xl:gap-3 xl:px-3 ${
+              isActive ? "bg-pine text-white shadow-pine" : "text-muted-ink hover:bg-sage hover:text-pine-deep"
             }`
           }
         >
